@@ -1,0 +1,27 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Wed Nov 25 17:36:29 2026
+# Process ID         : 4428
+# Current directory  : C:/Users/User/project_integ
+# Command line       : vivado.exe -gui_launcher_event rodinguilauncherevent22384 C:\Users\User\project_integ\project_integ.xpr
+# Log file           : C:/Users/User/project_integ/vivado.log
+# Journal file       : C:/Users/User/project_integ\vivado.jou
+# Running On         : Lop4
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26300
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M              
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 33413 MB
+# Swap memory        : 9126 MB
+# Total Virtual      : 42540 MB
+# Available Virtual  : 12377 MB
+#-----------------------------------------------------------
+start_gui
+open_project C:/Users/User/project_integ/project_integ.xpr
+update_compile_order -fileset sources_1
+open_bd_design {C:/Users/User/project_integ/project_integ.srcs/sources_1/bd/design_1/design_1.bd}
