@@ -124,28 +124,19 @@ Piveline 메모리 팀 작업 : [rv-rtos8 — BRAM] 구조를 [캐시 + DDR3] �
 
 ## 저장소에 올린 파일 (`FPGA/DRAMs/`)
 
-| 파일 | 역할 |
+| 경로 | 역할 |
 | --- | --- |
-| `bd/design_1.tcl` | 메모리 Block Design 재생성 스크립트 (Vivado 2025.2) |
-| `bd/mig_b.prj` | MIG 설정 원본 (`design_1.tcl` 안에도 같은 내용이 들어 있음, 백업용) |
-| `sim/tb_design_1.v` | 시뮬레이션 테스트벤치 |
-| `sim/ddr3_model.sv`, `sim/ddr3_model_parameters.vh` | 시뮬레이션용 Micron DDR3 칩 모델 (MIG 예제 디자인에서 가져옴) |
+| `project_integ/` | SoC 통합용 Vivado 프로젝트 폴더 전체 (생성 파일 포함) |
+| `project_integ/project_integ.xpr` | 프로젝트 파일 |
+| `project_integ/design_1_integ.tcl` | 메모리 Block Design 재생성 스크립트 (클럭 입력 버전) |
+| `project_integ/tb/tb_design_1_integ.v` | 시뮬레이션 테스트벤치 |
+| `project_integ/rtl/Memory_Ready_Sync.v` | DDR3 보정 완료 신호 동기화 모듈 (SoC TOP에 추가할 파일) |
+| `project_integ/docs/integration_port_map.md` | SoC TOP 연결표 |
 | `docs/MIG_setting_log.xlsx` | MIG 설정값 기록 |
 | `README.md` | 이 문서 |
 
-Vivado 생성 파일(`.gen`, `.runs`, `.sim`, `.cache`, `.Xil`, `*.jou`, `*.log`)은 올리지 않음.
-
-## 재현 방법
-
-필요 조건: Vivado 2025.2, Nexys Video 보드 파일 설치 (`design_1.tcl`이 보드 인터페이스를 사용함)
-
-1. Vivado에서 보드를 Nexys Video로 지정해 새 프로젝트를 만든다. (프로젝트를 열지 않고 `source`하면 tcl이 `myproj/project_1`을 Nexys Video 보드로 자동 생성한다.)
-2. Tcl Console에서 `source FPGA/DRAMs/bd/design_1.tcl`을 실행해 Block Design을 만든다.
-3. Validate Design 후 `design_1`을 우클릭해 Create HDL Wrapper를 실행한다.
-4. Simulation Sources에 `sim/` 폴더의 세 파일을 추가하고 `tb_design_1`을 top으로 둔다.
-5. Run Behavioral Simulation을 실행하고 Tcl Console에서 `=== TEST PASSED ===`를 확인한다. (시뮬레이션 시간 약 110µs)
-
 ## 기존 프로젝트(SoCs)에 붙일 때
 
-- 팀 프로젝트 `FPGA/SoCs/Piveline.xpr`는 보드가 지정되지 않은 상태(part만 xc7a200tsbg484-1)이므로, `source` 전에 Settings → General → Project device에서 보드를 Nexys Video로 지정해야 한다. part가 같아 기존 설계에는 영향이 없다.
-- 통합 시에는 Block Design 안의 Clocking Wizard를 빼고, 100MHz와 200MHz 클럭을 외부(팀 `clk_wiz_0`)에서 입력 포트로 받는다. (8번 항목 참고)
+- 팀 프로젝트의 Project device를 Nexys Video 보드로 지정한 뒤 `design_1_integ.tcl`을 `source`한다.
+- 팀 `clk_wiz_0`에 200MHz 출력을 추가하고, 100MHz, 200MHz, `locked`를 메모리 블록에 연결한다.
+- 포트별 연결은 `project_integ/docs/integration_port_map.md`를 따른다.

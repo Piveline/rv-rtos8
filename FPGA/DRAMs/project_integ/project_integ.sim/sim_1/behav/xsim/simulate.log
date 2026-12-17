@@ -1,0 +1,1089 @@
+Time resolution is 1 fs
+WARNING: file design.txt could not be opened
+ *** Warning: The analog data file design.txt for XADC instance tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.temp_mon_enabled.u_tempmon.xadc_supplied_temperature.XADC_inst was not found. Use the SIM_MONITOR_FILE parameter to specify the analog data file name or use the default name: design.txt.
+
+############# Write Clocks PLLE2_ADV Parameters #############
+
+nCK_PER_CLK      =       4
+CLK_PERIOD       =   10000
+CLKIN1_PERIOD    =  10.000
+DIVCLK_DIVIDE    =       1
+CLKFBOUT_MULT    =       8
+VCO_PERIOD       =  1250.0
+CLKOUT0_DIVIDE_F =       1
+CLKOUT1_DIVIDE   =       2
+CLKOUT2_DIVIDE   =      32
+CLKOUT3_DIVIDE   =       8
+CLKOUT0_PERIOD   =    1250
+CLKOUT1_PERIOD   =    2500
+CLKOUT2_PERIOD   =   40000
+CLKOUT3_PERIOD   =   10000
+CLKOUT4_PERIOD   =    5000
+############################################################
+
+############# MMCME2_ADV Parameters #############
+
+MMCM_MULT_F           =           8
+MMCM_VCO_FREQ (MHz)   = 800.000
+MMCM_VCO_PERIOD       = 1250.000
+#################################################
+
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : BYTE_LANES_B0 = f BYTE_LANES_B1 = 0 DATA_CTL_B0 = c DATA_CTL_B1 = 0
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : HIGHEST_LANE =           4 HIGHEST_LANE_B0 =           4 HIGHEST_LANE_B1 =           0
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : HIGHEST_BANK =           1
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : FREQ_REF_PERIOD         = 1250.00 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : DDR_TCK                 = 2500 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_S2_TAPS_SIZE         = 9.77 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_CIRC_BUF_EARLY       = 1 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_CIRC_BUF_OFFSET      = 1219.75 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_CIRC_BUF_META_ZONE   = 200.00 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_STG2_FINE_INTR_DLY   = 769.25 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_STG2_COARSE_INTR_DLY = 511.00 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_STG2_INTRINSIC_DELAY = 1280.25 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_CIRC_BUF_DELAY       = 60 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_INTRINSIC_DELAY      = 1280.25 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_DELAY                = 1866.19 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PO_OCLK_DELAY           = 0 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : L_PHY_0_PO_FINE_DELAY   = 60 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_STG1_INTRINSIC_DELAY = 0.00 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_STG2_INTRINSIC_DELAY = 744.00 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_INTRINSIC_DELAY      = 744.00 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_MAX_STG2_DELAY       = 615.23 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_OFFSET               = -78.00 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : a negative PI_OFFSET means that rclk path is longer than oclk path so rclk will be delayed to next oclk edge and the negedge of rclk may be used.
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : PI_STG2_DELAY           = 615.23 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy :PI_STG2_DELAY_CAND       = 1172.00 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : DEFAULT_RCLK_DELAY      = 63 
+tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy : RCLK_SELECT_EDGE        = 0 
+WARNING: tb_design_1_integ.dut.design_1_i.mig_7series_0.u_design_1_mig_7series_0_0_mig.u_memc_ui_top_axi.mem_intfc0.ddr_phy_top0.u_ddr_mc_phy_wrapper.u_ddr_mc_phy: The required delay though the phaser_in to internally match the aux_out clock  to ddr clock exceeds the maximum allowable delay. The clock edge  will occur at the output registers of aux_out 556.77 ps before the ddr clock  edge. If aux_out is used for memory inputs, this may violate setup or hold time.
+=== tb_design_1_integ 시작: DDR3 보정 대기 ===
+tb_design_1_integ.u_ddr3.reset at time    1614.5 ns WARNING: 200 us is required before RST_N goes inactive.
+tb_design_1_integ.u_ddr3.cmd_task at time    1680.2 ns WARNING: 500 us is required after RST_N goes inactive before CKE goes active.
+tb_design_1_integ.u_ddr3.cmd_task: at time    2082.7 ns INFO: Load Mode 2
+tb_design_1_integ.u_ddr3.cmd_task: at time    2082.7 ns INFO: Load Mode 2 Partial Array Self Refresh = Bank 0-7
+tb_design_1_integ.u_ddr3.cmd_task: at time    2082.7 ns INFO: Load Mode 2 CAS Write Latency =           5
+tb_design_1_integ.u_ddr3.cmd_task: at time    2082.7 ns INFO: Load Mode 2 Auto Self Refresh = Disabled
+tb_design_1_integ.u_ddr3.cmd_task: at time    2082.7 ns INFO: Load Mode 2 Self Refresh Temperature = Normal
+tb_design_1_integ.u_ddr3.cmd_task: at time    2082.7 ns INFO: Load Mode 2 Dynamic ODT = Disabled
+tb_design_1_integ.u_ddr3.cmd_task: at time    3382.7 ns INFO: Load Mode 3
+tb_design_1_integ.u_ddr3.cmd_task: at time    3382.7 ns INFO: Load Mode 3 MultiPurpose Register Select = Pre-defined pattern
+tb_design_1_integ.u_ddr3.cmd_task: at time    3382.7 ns INFO: Load Mode 3 MultiPurpose Register Enable = Disabled
+tb_design_1_integ.u_ddr3.cmd_task: at time    4682.7 ns INFO: Load Mode 1
+tb_design_1_integ.u_ddr3.cmd_task: at time    4682.7 ns INFO: Load Mode 1 DLL Enable = Enabled
+tb_design_1_integ.u_ddr3.cmd_task: at time    4682.7 ns INFO: Load Mode 1 Output Drive Strength =          34 Ohm
+tb_design_1_integ.u_ddr3.cmd_task: at time    4682.7 ns INFO: Load Mode 1 ODT Rtt =          40 Ohm
+tb_design_1_integ.u_ddr3.cmd_task: at time    4682.7 ns INFO: Load Mode 1 Additive Latency = 0
+tb_design_1_integ.u_ddr3.cmd_task: at time    4682.7 ns INFO: Load Mode 1 Write Levelization = Disabled
+tb_design_1_integ.u_ddr3.cmd_task: at time    4682.7 ns INFO: Load Mode 1 TDQS Enable = Disabled
+tb_design_1_integ.u_ddr3.cmd_task: at time    4682.7 ns INFO: Load Mode 1 Qoff = Enabled
+tb_design_1_integ.u_ddr3.cmd_task: at time    5982.7 ns INFO: Load Mode 0
+tb_design_1_integ.u_ddr3.cmd_task: at time    5982.7 ns INFO: Load Mode 0 Burst Length =  8
+tb_design_1_integ.u_ddr3.cmd_task: at time    5982.7 ns INFO: Load Mode 0 Burst Order = Sequential
+tb_design_1_integ.u_ddr3.cmd_task: at time    5982.7 ns INFO: Load Mode 0 CAS Latency =           6
+tb_design_1_integ.u_ddr3.cmd_task: at time    5982.7 ns INFO: Load Mode 0 DLL Reset = Reset DLL
+tb_design_1_integ.u_ddr3.cmd_task: at time    5982.7 ns INFO: Load Mode 0 Write Recovery =           6
+tb_design_1_integ.u_ddr3.cmd_task: at time    5982.7 ns INFO: Load Mode 0 Power Down Mode = DLL off
+tb_design_1_integ.u_ddr3.cmd_task: at time    7282.7 ns INFO: ZQ        long = 1
+tb_design_1_integ.u_ddr3.cmd_task: at time    7282.7 ns INFO: Initialization Sequence is complete
+PHY_INIT: Memory Initialization completed at    9764.5 ns
+tb_design_1_integ.u_ddr3.cmd_task: at time    9862.7 ns INFO: Activate  bank 0 row 0000
+tb_design_1_integ.u_ddr3.cmd_task: at time   11162.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.cmd_task: at time   11172.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11176.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11177.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11178.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11180.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11181.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11182.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11182.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11183.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11185.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11186.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11187.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11188.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11190.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11191.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11192.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11192.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11193.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11195.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11196.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11197.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11198.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11200.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11201.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11202.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11202.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11203.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11205.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11206.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11207.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11208.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11210.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11211.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11212.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11212.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11213.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11215.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11216.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11217.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11218.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11220.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11221.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11222.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11222.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11223.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11225.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11226.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11227.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11228.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11230.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11231.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11232.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11232.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11233.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11235.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11236.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11237.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11238.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11240.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11241.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11242.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11242.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11243.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11245.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11246.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11247.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11248.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11250.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11251.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11252.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11252.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11253.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11255.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11256.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11257.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11258.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11260.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11261.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11262.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11262.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11263.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11265.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11266.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11267.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11268.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11270.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11271.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11272.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11272.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11273.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11275.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11276.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11277.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11278.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11280.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11281.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11282.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11282.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11283.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11285.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11286.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11287.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11288.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11290.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11291.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11292.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11292.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11293.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+PHY_INIT: Phaser_In Phase Locked at   11294.5 ns
+tb_design_1_integ.u_ddr3.data_task: at time   11295.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11296.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11297.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11298.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11300.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11301.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11302.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11302.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11303.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11305.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11306.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11307.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11308.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11310.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11311.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11312.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11312.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11313.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11315.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11316.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11317.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11318.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11320.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11321.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11322.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11322.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11323.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11325.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11326.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11327.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11328.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11330.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11331.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11332.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11332.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11333.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11335.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11336.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11337.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11338.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11340.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11341.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11342.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11342.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11343.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11345.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11346.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11347.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11348.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11350.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11351.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11352.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   11352.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   11353.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11355.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11356.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11357.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11358.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11360.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11361.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11362.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11363.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11365.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11366.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11367.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11368.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11370.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11371.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11372.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11373.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   11375.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   12652.7 ns INFO: Precharge All
+tb_design_1_integ.u_ddr3.cmd_task: at time   12652.7 ns INFO: Precharge bank   0
+tb_design_1_integ.u_ddr3.cmd_task: at time   13952.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   15252.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   16552.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   17852.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   19152.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   20452.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   21752.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   23052.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   24352.7 ns INFO: Activate  bank 0 row 0000
+tb_design_1_integ.u_ddr3.cmd_task: at time   25652.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.cmd_task: at time   25662.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   25666.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25667.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25668.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25670.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25671.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25672.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   25672.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   25673.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25675.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25676.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25677.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25678.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25680.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25681.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25682.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   25682.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   25683.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25685.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25686.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25687.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25688.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25690.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25691.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25692.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25693.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25695.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25696.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25697.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25698.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25700.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25701.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25702.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25703.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   25705.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   26982.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.cmd_task: at time   26992.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   26996.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   26997.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   26998.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27000.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27001.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27002.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   27002.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   27003.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27005.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27006.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27007.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27008.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27010.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27011.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27012.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   27012.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   27013.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27015.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27016.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27017.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27018.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27020.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27021.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27022.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27023.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27025.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27026.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27027.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27028.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27030.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27031.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27032.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27033.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   27035.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   28312.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.cmd_task: at time   28322.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   28326.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28327.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28328.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28330.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28331.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28332.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   28332.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   28333.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28335.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28336.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28337.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28338.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28340.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28341.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28342.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   28342.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   28343.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28345.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28346.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28347.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28348.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28350.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28351.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28352.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28353.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28355.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28356.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28357.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28358.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28360.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28361.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28362.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28363.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   28365.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   29642.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.cmd_task: at time   29652.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   29656.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29657.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29658.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29660.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29661.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29662.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   29662.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   29663.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29665.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29666.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29667.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29668.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29670.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29671.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29672.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   29672.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   29673.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29675.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29676.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29677.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29678.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29680.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29681.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29682.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29683.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29685.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29686.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29687.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29688.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29690.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29691.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29692.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29693.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   29695.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   30972.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.cmd_task: at time   30982.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   30986.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   30987.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   30988.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   30990.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   30991.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   30992.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   30992.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   30993.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   30995.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   30996.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   30997.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   30998.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31000.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31001.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31002.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   31002.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   31003.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31005.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31006.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31007.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31008.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31010.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31011.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31012.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31013.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31015.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31016.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31017.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31018.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31020.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31021.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31022.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31023.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   31025.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   32302.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.cmd_task: at time   32312.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   32316.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32317.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32318.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32320.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32321.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32322.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   32322.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   32323.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32325.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32326.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32327.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32328.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32330.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32331.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32332.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   32332.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   32333.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32335.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32336.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32337.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32338.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32340.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32341.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32342.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32343.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32345.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32346.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32347.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32348.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32350.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32351.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32352.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32353.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   32355.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   33632.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.cmd_task: at time   33642.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   33646.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33647.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33648.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33650.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33651.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33652.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   33652.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   33653.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33655.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33656.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33657.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33658.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33660.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33661.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33662.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   33662.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   33663.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33665.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33666.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33667.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33668.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33670.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33671.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33672.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33673.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33675.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33676.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33677.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33678.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33680.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33681.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33682.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33683.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   33685.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   34962.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.cmd_task: at time   34972.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   34976.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   34977.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   34978.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   34980.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   34981.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   34982.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   34982.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   34983.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   34985.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   34986.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   34987.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   34988.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   34990.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   34991.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   34992.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time   34992.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   34993.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   34995.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   34996.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   34997.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   34998.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   35000.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   35001.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   35002.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   35003.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   35005.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   35006.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   35007.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   35008.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   35010.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   35011.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   35012.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   35013.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time   35015.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = xxxx
+PHY_INIT: Phaser_In DQSFOUND completed at   35104.5 ns
+tb_design_1_integ.u_ddr3.cmd_task: at time   36292.7 ns INFO: Precharge All
+tb_design_1_integ.u_ddr3.cmd_task: at time   36292.7 ns INFO: Precharge bank   0
+tb_design_1_integ.u_ddr3.cmd_task: at time   37592.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   38892.7 ns INFO: Load Mode 1
+tb_design_1_integ.u_ddr3.cmd_task: at time   38892.7 ns INFO: Load Mode 1 DLL Enable = Enabled
+tb_design_1_integ.u_ddr3.cmd_task: at time   38892.7 ns INFO: Load Mode 1 Output Drive Strength =          34 Ohm
+tb_design_1_integ.u_ddr3.cmd_task: at time   38892.7 ns INFO: Load Mode 1 ODT Rtt =          40 Ohm
+tb_design_1_integ.u_ddr3.cmd_task: at time   38892.7 ns INFO: Load Mode 1 Additive Latency = 0
+tb_design_1_integ.u_ddr3.cmd_task: at time   38892.7 ns INFO: Load Mode 1 Write Levelization = Enabled
+tb_design_1_integ.u_ddr3.cmd_task: at time   38892.7 ns INFO: Load Mode 1 TDQS Enable = Disabled
+tb_design_1_integ.u_ddr3.cmd_task: at time   38892.7 ns INFO: Load Mode 1 Qoff = Enabled
+tb_design_1_integ.u_ddr3.main: at time   39027.7 ns INFO: Sync On Die Termination Rtt_NOM =         40 Ohm
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39291.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39291.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39294.1 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39294.1 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39296.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39296.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39299.1 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39299.1 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39301.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39301.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39421.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39421.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39424.1 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39424.1 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39426.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39426.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39429.1 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39429.1 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39431.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39431.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39551.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39551.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39554.1 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39554.1 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39556.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39556.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39559.1 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39559.1 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39561.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39561.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39681.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39681.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39684.1 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39684.1 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39686.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39686.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39689.1 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39689.1 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39691.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39691.6 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39811.7 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39811.7 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39814.2 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39814.2 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39816.7 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39816.7 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39819.2 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39819.2 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39821.7 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39821.7 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39941.8 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39941.8 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39944.3 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39944.3 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39946.8 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39946.8 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39949.3 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39949.3 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39951.8 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   39951.8 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40071.8 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40071.8 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40074.3 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40074.3 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40076.8 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40076.8 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40079.3 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40079.3 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40081.8 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40081.8 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40201.9 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40201.9 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40204.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40204.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40206.9 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40206.9 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40209.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40209.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40211.9 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40211.9 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40331.9 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40331.9 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40334.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40334.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40337.0 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40337.0 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40339.5 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40339.5 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40342.0 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40342.0 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40462.0 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40462.0 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40464.5 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40464.5 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40467.0 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40467.0 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40469.5 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40469.5 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40472.0 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40472.0 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40592.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40592.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40594.9 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40594.9 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40597.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40597.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40599.9 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40599.9 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40602.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40602.4 ns Write Leveling @ DQS ck = 0
+PHY_INIT: Write Leveling completed at   40694.5 ns
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40722.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40722.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40724.9 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40724.9 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40727.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40727.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40729.9 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40729.9 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40732.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.dqs_pos_timing_check: at time   40732.4 ns Write Leveling @ DQS ck = 0
+tb_design_1_integ.u_ddr3.main: at time   40757.7 ns INFO: Sync On Die Termination Rtt_NOM =          0 Ohm
+tb_design_1_integ.u_ddr3.cmd_task: at time   40812.7 ns INFO: Load Mode 1
+tb_design_1_integ.u_ddr3.cmd_task: at time   40812.7 ns INFO: Load Mode 1 DLL Enable = Enabled
+tb_design_1_integ.u_ddr3.cmd_task: at time   40812.7 ns INFO: Load Mode 1 Output Drive Strength =          34 Ohm
+tb_design_1_integ.u_ddr3.cmd_task: at time   40812.7 ns INFO: Load Mode 1 ODT Rtt =          40 Ohm
+tb_design_1_integ.u_ddr3.cmd_task: at time   40812.7 ns INFO: Load Mode 1 Additive Latency = 0
+tb_design_1_integ.u_ddr3.cmd_task: at time   40812.7 ns INFO: Load Mode 1 Write Levelization = Disabled
+tb_design_1_integ.u_ddr3.cmd_task: at time   40812.7 ns INFO: Load Mode 1 TDQS Enable = Disabled
+tb_design_1_integ.u_ddr3.cmd_task: at time   40812.7 ns INFO: Load Mode 1 Qoff = Enabled
+tb_design_1_integ.u_ddr3.cmd_task: at time   42112.7 ns INFO: Load Mode 2
+tb_design_1_integ.u_ddr3.cmd_task: at time   42112.7 ns INFO: Load Mode 2 Partial Array Self Refresh = Bank 0-7
+tb_design_1_integ.u_ddr3.cmd_task: at time   42112.7 ns INFO: Load Mode 2 CAS Write Latency =           5
+tb_design_1_integ.u_ddr3.cmd_task: at time   42112.7 ns INFO: Load Mode 2 Auto Self Refresh = Disabled
+tb_design_1_integ.u_ddr3.cmd_task: at time   42112.7 ns INFO: Load Mode 2 Self Refresh Temperature = Normal
+tb_design_1_integ.u_ddr3.cmd_task: at time   42112.7 ns INFO: Load Mode 2 Dynamic ODT = Disabled
+tb_design_1_integ.u_ddr3.cmd_task: at time   44692.7 ns INFO: Precharge All
+tb_design_1_integ.u_ddr3.cmd_task: at time   45992.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   47292.7 ns INFO: Activate  bank 0 row 0000
+tb_design_1_integ.u_ddr3.cmd_task: at time   48592.7 ns INFO: Write     bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.main: at time   48597.7 ns INFO: Sync On Die Termination Rtt_NOM =         40 Ohm
+tb_design_1_integ.u_ddr3.cmd_task: at time   48602.7 ns INFO: Write     bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   48606.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000000 data = ffff
+tb_design_1_integ.u_ddr3.data_task: at time   48607.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000001 data = 0000
+tb_design_1_integ.u_ddr3.data_task: at time   48608.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000002 data = aaaa
+tb_design_1_integ.u_ddr3.data_task: at time   48610.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000003 data = 5555
+tb_design_1_integ.u_ddr3.data_task: at time   48611.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000004 data = 5555
+tb_design_1_integ.u_ddr3.data_task: at time   48612.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000005 data = aaaa
+tb_design_1_integ.u_ddr3.cmd_task: at time   48612.7 ns INFO: Write     bank 0 col 010, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   48613.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000006 data = 9999
+tb_design_1_integ.u_ddr3.data_task: at time   48615.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000007 data = 6666
+tb_design_1_integ.u_ddr3.data_task: at time   48616.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000008 data = bbbb
+tb_design_1_integ.u_ddr3.data_task: at time   48617.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000009 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time   48618.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000a data = eeee
+tb_design_1_integ.u_ddr3.data_task: at time   48620.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000b data = 4444
+tb_design_1_integ.u_ddr3.data_task: at time   48621.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000c data = 4444
+tb_design_1_integ.u_ddr3.data_task: at time   48622.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000d data = eeee
+tb_design_1_integ.u_ddr3.cmd_task: at time   48622.7 ns INFO: Write     bank 0 col 018, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   48623.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000e data = dddd
+tb_design_1_integ.u_ddr3.data_task: at time   48625.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000f data = 8888
+tb_design_1_integ.u_ddr3.data_task: at time   48626.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000010 data = bbbb
+tb_design_1_integ.u_ddr3.data_task: at time   48627.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000011 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time   48628.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000012 data = eeee
+tb_design_1_integ.u_ddr3.data_task: at time   48630.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000013 data = 4444
+tb_design_1_integ.u_ddr3.data_task: at time   48631.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000014 data = 4444
+tb_design_1_integ.u_ddr3.data_task: at time   48632.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000015 data = eeee
+tb_design_1_integ.u_ddr3.data_task: at time   48633.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000016 data = dddd
+tb_design_1_integ.u_ddr3.data_task: at time   48635.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000017 data = 8888
+tb_design_1_integ.u_ddr3.data_task: at time   48636.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000018 data = bbbb
+tb_design_1_integ.u_ddr3.data_task: at time   48637.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000019 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time   48638.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001a data = eeee
+tb_design_1_integ.u_ddr3.data_task: at time   48640.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001b data = 4444
+tb_design_1_integ.u_ddr3.data_task: at time   48641.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001c data = 4444
+tb_design_1_integ.u_ddr3.data_task: at time   48642.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001d data = eeee
+tb_design_1_integ.u_ddr3.data_task: at time   48643.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001e data = dddd
+tb_design_1_integ.u_ddr3.data_task: at time   48645.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001f data = 8888
+tb_design_1_integ.u_ddr3.cmd_task: at time   49922.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.main: at time   49927.7 ns INFO: Sync On Die Termination Rtt_NOM =          0 Ohm
+tb_design_1_integ.u_ddr3.data_task: at time   49936.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = ffff
+tb_design_1_integ.u_ddr3.data_task: at time   49937.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = 0000
+tb_design_1_integ.u_ddr3.data_task: at time   49938.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = aaaa
+tb_design_1_integ.u_ddr3.data_task: at time   49940.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = 5555
+tb_design_1_integ.u_ddr3.data_task: at time   49941.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = 5555
+tb_design_1_integ.u_ddr3.data_task: at time   49942.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = aaaa
+tb_design_1_integ.u_ddr3.data_task: at time   49943.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = 9999
+tb_design_1_integ.u_ddr3.data_task: at time   49945.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = 6666
+tb_design_1_integ.u_ddr3.cmd_task: at time   51222.7 ns INFO: Precharge All
+tb_design_1_integ.u_ddr3.cmd_task: at time   51222.7 ns INFO: Precharge bank   0
+tb_design_1_integ.u_ddr3.cmd_task: at time   52522.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   53822.7 ns INFO: Activate  bank 0 row 0000
+PHY_INIT: Write Calibration completed at   55224.5 ns
+tb_design_1_integ.u_ddr3.cmd_task: at time   56402.7 ns INFO: Precharge All
+tb_design_1_integ.u_ddr3.cmd_task: at time   56402.7 ns INFO: Precharge bank   0
+tb_design_1_integ.u_ddr3.cmd_task: at time   57702.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   59002.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   60302.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   61602.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   62902.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   64202.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   65502.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   66802.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   68102.7 ns INFO: Activate  bank 0 row 0000
+tb_design_1_integ.u_ddr3.cmd_task: at time   69402.7 ns INFO: Write     bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.main: at time   69407.7 ns INFO: Sync On Die Termination Rtt_NOM =         40 Ohm
+tb_design_1_integ.u_ddr3.cmd_task: at time   69412.7 ns INFO: Write     bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   69416.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000000 data = 9999
+tb_design_1_integ.u_ddr3.data_task: at time   69417.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000001 data = 3333
+tb_design_1_integ.u_ddr3.data_task: at time   69418.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000002 data = 7777
+tb_design_1_integ.u_ddr3.data_task: at time   69420.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000003 data = eeee
+tb_design_1_integ.u_ddr3.data_task: at time   69421.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000004 data = cccc
+tb_design_1_integ.u_ddr3.data_task: at time   69422.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000005 data = 9999
+tb_design_1_integ.u_ddr3.cmd_task: at time   69422.7 ns INFO: Write     bank 0 col 010, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   69423.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000006 data = 2222
+tb_design_1_integ.u_ddr3.data_task: at time   69425.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000007 data = 4444
+tb_design_1_integ.u_ddr3.data_task: at time   69426.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000008 data = bbbb
+tb_design_1_integ.u_ddr3.data_task: at time   69427.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000009 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time   69428.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000a data = 7777
+tb_design_1_integ.u_ddr3.data_task: at time   69430.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000b data = eeee
+tb_design_1_integ.u_ddr3.data_task: at time   69431.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000c data = cccc
+tb_design_1_integ.u_ddr3.data_task: at time   69432.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000d data = 9999
+tb_design_1_integ.u_ddr3.cmd_task: at time   69432.7 ns INFO: Write     bank 0 col 018, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   69433.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000e data = 2222
+tb_design_1_integ.u_ddr3.data_task: at time   69435.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000f data = 4444
+tb_design_1_integ.u_ddr3.data_task: at time   69436.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000010 data = bbbb
+tb_design_1_integ.u_ddr3.data_task: at time   69437.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000011 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time   69438.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000012 data = 7777
+tb_design_1_integ.u_ddr3.data_task: at time   69440.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000013 data = eeee
+tb_design_1_integ.u_ddr3.data_task: at time   69441.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000014 data = cccc
+tb_design_1_integ.u_ddr3.data_task: at time   69442.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000015 data = 9999
+tb_design_1_integ.u_ddr3.data_task: at time   69443.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000016 data = 2222
+tb_design_1_integ.u_ddr3.data_task: at time   69445.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000017 data = 4444
+tb_design_1_integ.u_ddr3.data_task: at time   69446.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000018 data = bbbb
+tb_design_1_integ.u_ddr3.data_task: at time   69447.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000019 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time   69448.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001a data = 7777
+tb_design_1_integ.u_ddr3.data_task: at time   69450.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001b data = eeee
+tb_design_1_integ.u_ddr3.data_task: at time   69451.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001c data = cccc
+tb_design_1_integ.u_ddr3.data_task: at time   69452.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001d data = 9999
+tb_design_1_integ.u_ddr3.data_task: at time   69453.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001e data = 2222
+tb_design_1_integ.u_ddr3.data_task: at time   69455.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001f data = 4444
+tb_design_1_integ.u_ddr3.main: at time   70737.7 ns INFO: Sync On Die Termination Rtt_NOM =          0 Ohm
+tb_design_1_integ.u_ddr3.cmd_task: at time   72242.7 ns INFO: Precharge All
+tb_design_1_integ.u_ddr3.cmd_task: at time   72242.7 ns INFO: Precharge bank   0
+tb_design_1_integ.u_ddr3.cmd_task: at time   73542.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   74842.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   76142.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   77442.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   78742.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   80042.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   81342.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   82642.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   83942.7 ns INFO: Activate  bank 0 row 0000
+PHY_INIT: Read Leveling Stage 1 completed at   85334.5 ns
+PHY_INIT : PRBS/PER_BIT calibration completed at   85334.5 ns
+PHY_INIT : COMPLEX OCLKDELAY calibration completed at   85334.5 ns
+tb_design_1_integ.u_ddr3.cmd_task: at time   87802.7 ns INFO: Precharge All
+tb_design_1_integ.u_ddr3.cmd_task: at time   87802.7 ns INFO: Precharge bank   0
+tb_design_1_integ.u_ddr3.cmd_task: at time   89102.7 ns INFO: Load Mode 0
+tb_design_1_integ.u_ddr3.cmd_task: at time   89102.7 ns INFO: Load Mode 0 Burst Length =  8
+tb_design_1_integ.u_ddr3.cmd_task: at time   89102.7 ns INFO: Load Mode 0 Burst Order = Sequential
+tb_design_1_integ.u_ddr3.cmd_task: at time   89102.7 ns INFO: Load Mode 0 CAS Latency =           6
+tb_design_1_integ.u_ddr3.cmd_task: at time   89102.7 ns INFO: Load Mode 0 DLL Reset = Normal
+tb_design_1_integ.u_ddr3.cmd_task: at time   89102.7 ns INFO: Load Mode 0 Write Recovery =           6
+tb_design_1_integ.u_ddr3.cmd_task: at time   89102.7 ns INFO: Load Mode 0 Power Down Mode = DLL off
+tb_design_1_integ.u_ddr3.cmd_task: at time   90402.7 ns INFO: Precharge All
+tb_design_1_integ.u_ddr3.cmd_task: at time   91702.7 ns INFO: Activate  bank 0 row 0000
+tb_design_1_integ.u_ddr3.cmd_task: at time   93002.7 ns INFO: Precharge All
+tb_design_1_integ.u_ddr3.cmd_task: at time   93002.7 ns INFO: Precharge bank   0
+tb_design_1_integ.u_ddr3.cmd_task: at time   94302.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time   95602.7 ns INFO: Activate  bank 0 row 0000
+tb_design_1_integ.u_ddr3.cmd_task: at time   96902.7 ns INFO: Write     bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.main: at time   96907.7 ns INFO: Sync On Die Termination Rtt_NOM =         40 Ohm
+tb_design_1_integ.u_ddr3.cmd_task: at time   96912.7 ns INFO: Write     bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   96916.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000000 data = ffff
+tb_design_1_integ.u_ddr3.data_task: at time   96917.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000001 data = 0000
+tb_design_1_integ.u_ddr3.data_task: at time   96918.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000002 data = aaaa
+tb_design_1_integ.u_ddr3.data_task: at time   96920.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000003 data = 5555
+tb_design_1_integ.u_ddr3.data_task: at time   96921.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000004 data = 5555
+tb_design_1_integ.u_ddr3.data_task: at time   96922.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000005 data = aaaa
+tb_design_1_integ.u_ddr3.cmd_task: at time   96922.7 ns INFO: Write     bank 0 col 010, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   96923.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000006 data = 9999
+tb_design_1_integ.u_ddr3.data_task: at time   96925.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000007 data = 6666
+tb_design_1_integ.u_ddr3.data_task: at time   96926.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000008 data = bbbb
+tb_design_1_integ.u_ddr3.data_task: at time   96927.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000009 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time   96928.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000a data = eeee
+tb_design_1_integ.u_ddr3.data_task: at time   96930.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000b data = 4444
+tb_design_1_integ.u_ddr3.data_task: at time   96931.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000c data = 4444
+tb_design_1_integ.u_ddr3.data_task: at time   96932.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000d data = eeee
+tb_design_1_integ.u_ddr3.cmd_task: at time   96932.7 ns INFO: Write     bank 0 col 018, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   96933.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000e data = dddd
+tb_design_1_integ.u_ddr3.data_task: at time   96935.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000f data = 8888
+tb_design_1_integ.u_ddr3.data_task: at time   96936.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000010 data = bbbb
+tb_design_1_integ.u_ddr3.data_task: at time   96937.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000011 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time   96938.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000012 data = eeee
+tb_design_1_integ.u_ddr3.data_task: at time   96940.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000013 data = 4444
+tb_design_1_integ.u_ddr3.data_task: at time   96941.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000014 data = 4444
+tb_design_1_integ.u_ddr3.data_task: at time   96942.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000015 data = eeee
+tb_design_1_integ.u_ddr3.data_task: at time   96943.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000016 data = dddd
+tb_design_1_integ.u_ddr3.data_task: at time   96945.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000017 data = 8888
+tb_design_1_integ.u_ddr3.data_task: at time   96946.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000018 data = bbbb
+tb_design_1_integ.u_ddr3.data_task: at time   96947.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000019 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time   96948.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001a data = eeee
+tb_design_1_integ.u_ddr3.data_task: at time   96950.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001b data = 4444
+tb_design_1_integ.u_ddr3.data_task: at time   96951.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001c data = 4444
+tb_design_1_integ.u_ddr3.data_task: at time   96952.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001d data = eeee
+tb_design_1_integ.u_ddr3.data_task: at time   96953.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001e data = dddd
+tb_design_1_integ.u_ddr3.data_task: at time   96955.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000001f data = 8888
+tb_design_1_integ.u_ddr3.cmd_task: at time   98232.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.main: at time   98237.7 ns INFO: Sync On Die Termination Rtt_NOM =          0 Ohm
+tb_design_1_integ.u_ddr3.data_task: at time   98246.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = ffff
+tb_design_1_integ.u_ddr3.data_task: at time   98247.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = 0000
+tb_design_1_integ.u_ddr3.data_task: at time   98248.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = aaaa
+tb_design_1_integ.u_ddr3.data_task: at time   98250.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = 5555
+tb_design_1_integ.u_ddr3.data_task: at time   98251.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = 5555
+tb_design_1_integ.u_ddr3.data_task: at time   98252.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = aaaa
+tb_design_1_integ.u_ddr3.data_task: at time   98253.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = 9999
+tb_design_1_integ.u_ddr3.data_task: at time   98255.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = 6666
+tb_design_1_integ.u_ddr3.cmd_task: at time   98672.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time   98686.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = ffff
+tb_design_1_integ.u_ddr3.data_task: at time   98687.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = 0000
+tb_design_1_integ.u_ddr3.data_task: at time   98688.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = aaaa
+tb_design_1_integ.u_ddr3.data_task: at time   98690.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = 5555
+tb_design_1_integ.u_ddr3.data_task: at time   98691.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = 5555
+tb_design_1_integ.u_ddr3.data_task: at time   98692.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = aaaa
+tb_design_1_integ.u_ddr3.data_task: at time   98693.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = 9999
+tb_design_1_integ.u_ddr3.data_task: at time   98695.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = 6666
+tb_design_1_integ.u_ddr3.cmd_task: at time   99972.7 ns INFO: Precharge All
+tb_design_1_integ.u_ddr3.cmd_task: at time   99972.7 ns INFO: Precharge bank   0
+tb_design_1_integ.u_ddr3.cmd_task: at time  101272.7 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time  102572.7 ns INFO: Activate  bank 0 row 0000
+PHY_INIT: Write Calibration completed at  104134.5 ns
+tb_design_1_integ.u_ddr3.cmd_task: at time  105152.7 ns INFO: Precharge All
+tb_design_1_integ.u_ddr3.cmd_task: at time  105152.7 ns INFO: Precharge bank   0
+[ 106414.4 ns] Calibration Done (init_calib_complete = 1)
+tb_design_1_integ.u_ddr3.cmd_task: at time  106550.2 ns INFO: Refresh  
+tb_design_1_integ.u_ddr3.cmd_task: at time  106810.2 ns INFO: Activate  bank 0 row 0000
+tb_design_1_integ.u_ddr3.cmd_task: at time  106872.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.cmd_task: at time  106882.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time  106886.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = ffff
+tb_design_1_integ.u_ddr3.data_task: at time  106887.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = 0000
+tb_design_1_integ.u_ddr3.data_task: at time  106888.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = aaaa
+tb_design_1_integ.u_ddr3.data_task: at time  106890.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = 5555
+tb_design_1_integ.u_ddr3.data_task: at time  106891.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = 5555
+tb_design_1_integ.u_ddr3.data_task: at time  106892.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = aaaa
+tb_design_1_integ.u_ddr3.data_task: at time  106893.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = 9999
+tb_design_1_integ.u_ddr3.data_task: at time  106895.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = 6666
+tb_design_1_integ.u_ddr3.data_task: at time  106896.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = ffff
+tb_design_1_integ.u_ddr3.data_task: at time  106897.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = 0000
+tb_design_1_integ.u_ddr3.data_task: at time  106898.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = aaaa
+tb_design_1_integ.u_ddr3.data_task: at time  106900.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = 5555
+tb_design_1_integ.u_ddr3.data_task: at time  106901.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = 5555
+tb_design_1_integ.u_ddr3.data_task: at time  106902.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = aaaa
+tb_design_1_integ.u_ddr3.data_task: at time  106903.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = 9999
+tb_design_1_integ.u_ddr3.data_task: at time  106905.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = 6666
+tb_design_1_integ.u_ddr3.cmd_task: at time  106925.2 ns INFO: Precharge bank   0
+tb_design_1_integ.u_ddr3.cmd_task: at time  106950.2 ns INFO: ZQ        long = 0
+[ 107010.0 ns] S01 쓰기 완료 addr=80000000 len=4 strb=ff  (bresp=OKAY)
+tb_design_1_integ.u_ddr3.cmd_task: at time  107110.2 ns INFO: Activate  bank 0 row 0000
+tb_design_1_integ.u_ddr3.cmd_task: at time  107132.7 ns INFO: Write     bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.main: at time  107137.7 ns INFO: Sync On Die Termination Rtt_NOM =         40 Ohm
+tb_design_1_integ.u_ddr3.cmd_task: at time  107142.7 ns INFO: Write     bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time  107146.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000000 data = cdef
+tb_design_1_integ.u_ddr3.data_task: at time  107147.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000001 data = 89ab
+tb_design_1_integ.u_ddr3.data_task: at time  107148.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000002 data = 4567
+tb_design_1_integ.u_ddr3.data_task: at time  107150.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000003 data = 0123
+tb_design_1_integ.u_ddr3.data_task: at time  107151.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000004 data = 3210
+tb_design_1_integ.u_ddr3.data_task: at time  107152.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000005 data = 7654
+tb_design_1_integ.u_ddr3.data_task: at time  107153.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000006 data = ba98
+tb_design_1_integ.u_ddr3.data_task: at time  107155.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000007 data = fedc
+tb_design_1_integ.u_ddr3.data_task: at time  107156.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000008 data = f00d
+tb_design_1_integ.u_ddr3.data_task: at time  107157.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000009 data = cafe
+tb_design_1_integ.u_ddr3.data_task: at time  107158.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000a data = beef
+tb_design_1_integ.u_ddr3.data_task: at time  107160.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000b data = dead
+tb_design_1_integ.u_ddr3.data_task: at time  107161.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000c data = 7788
+tb_design_1_integ.u_ddr3.data_task: at time  107162.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000d data = 5566
+tb_design_1_integ.u_ddr3.data_task: at time  107163.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000e data = 3344
+tb_design_1_integ.u_ddr3.data_task: at time  107165.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 0000000f data = 1122
+tb_design_1_integ.u_ddr3.main: at time  107167.7 ns INFO: Sync On Die Termination Rtt_NOM =          0 Ohm
+tb_design_1_integ.u_ddr3.cmd_task: at time  107195.2 ns INFO: Precharge bank   0
+tb_design_1_integ.u_ddr3.cmd_task: at time  107340.2 ns INFO: Activate  bank 0 row 0000
+tb_design_1_integ.u_ddr3.cmd_task: at time  107362.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.cmd_task: at time  107372.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time  107376.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = cdef
+tb_design_1_integ.u_ddr3.data_task: at time  107377.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = 89ab
+tb_design_1_integ.u_ddr3.data_task: at time  107378.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = 4567
+tb_design_1_integ.u_ddr3.data_task: at time  107380.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = 0123
+tb_design_1_integ.u_ddr3.data_task: at time  107381.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = 3210
+tb_design_1_integ.u_ddr3.data_task: at time  107382.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = 7654
+tb_design_1_integ.u_ddr3.data_task: at time  107383.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = ba98
+tb_design_1_integ.u_ddr3.data_task: at time  107385.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = fedc
+tb_design_1_integ.u_ddr3.data_task: at time  107386.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = f00d
+tb_design_1_integ.u_ddr3.data_task: at time  107387.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = cafe
+tb_design_1_integ.u_ddr3.data_task: at time  107388.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = beef
+tb_design_1_integ.u_ddr3.data_task: at time  107390.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = dead
+tb_design_1_integ.u_ddr3.data_task: at time  107391.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = 7788
+tb_design_1_integ.u_ddr3.data_task: at time  107392.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = 5566
+tb_design_1_integ.u_ddr3.data_task: at time  107393.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = 3344
+tb_design_1_integ.u_ddr3.data_task: at time  107395.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = 1122
+tb_design_1_integ.u_ddr3.cmd_task: at time  107415.2 ns INFO: Precharge bank   0
+[ 107635.0 ns] S01 읽기 지연: AR 접수 후 첫 데이터까지 56 사이클(cpu_clk)
+[ 107635.0 ns]   OK  S01 burst read : 0123456789abcdef
+[ 107635.0 ns]   OK  S01 burst read : fedcba9876543210
+[ 107635.0 ns]   OK  S01 burst read : deadbeefcafef00d
+[ 107635.0 ns]   OK  S01 burst read : 1122334455667788
+tb_design_1_integ.u_ddr3.cmd_task: at time  107970.2 ns INFO: Activate  bank 0 row 0000
+tb_design_1_integ.u_ddr3.cmd_task: at time  107992.7 ns INFO: Write     bank 0 col 080, auto precharge 0
+tb_design_1_integ.u_ddr3.main: at time  107997.7 ns INFO: Sync On Die Termination Rtt_NOM =         40 Ohm
+tb_design_1_integ.u_ddr3.data_task: at time  108006.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000080 data = 2222
+tb_design_1_integ.u_ddr3.data_task: at time  108007.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000081 data = 2222
+tb_design_1_integ.u_ddr3.data_task: at time  108008.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000082 data = 1111
+[ 108010.0 ns] S01 쓰기 완료 addr=80000100 len=1 strb=ff  (bresp=OKAY)
+tb_design_1_integ.u_ddr3.data_task: at time  108010.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000083 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time  108011.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000084 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time  108012.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000085 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time  108013.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000086 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time  108015.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000087 data = xxxx
+tb_design_1_integ.u_ddr3.main: at time  108017.7 ns INFO: Sync On Die Termination Rtt_NOM =          0 Ohm
+tb_design_1_integ.u_ddr3.cmd_task: at time  108045.2 ns INFO: Precharge bank   0
+tb_design_1_integ.u_ddr3.cmd_task: at time  108350.2 ns INFO: Activate  bank 0 row 0000
+tb_design_1_integ.u_ddr3.cmd_task: at time  108372.7 ns INFO: Write     bank 0 col 080, auto precharge 0
+tb_design_1_integ.u_ddr3.main: at time  108377.7 ns INFO: Sync On Die Termination Rtt_NOM =         40 Ohm
+tb_design_1_integ.u_ddr3.data_task: at time  108386.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000080 data = dddd
+tb_design_1_integ.u_ddr3.data_task: at time  108387.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000081 data = cccc
+tb_design_1_integ.u_ddr3.data_task: at time  108388.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000082 data = 1111
+[ 108390.0 ns] S01 쓰기 완료 addr=80000100 len=1 strb=0f  (bresp=OKAY)
+tb_design_1_integ.u_ddr3.data_task: at time  108390.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000083 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time  108391.4 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000084 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time  108392.7 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000085 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time  108393.9 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000086 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time  108395.2 ns INFO: WRITE @ DQS= bank = 0 row = 0000 col = 00000087 data = xxxx
+tb_design_1_integ.u_ddr3.main: at time  108397.7 ns INFO: Sync On Die Termination Rtt_NOM =          0 Ohm
+tb_design_1_integ.u_ddr3.cmd_task: at time  108412.7 ns INFO: Read      bank 0 col 080, auto precharge 0
+tb_design_1_integ.u_ddr3.cmd_task: at time  108422.7 ns INFO: Read      bank 0 col 080, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time  108426.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000080 data = dddd
+tb_design_1_integ.u_ddr3.data_task: at time  108427.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000081 data = cccc
+tb_design_1_integ.u_ddr3.data_task: at time  108428.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000082 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time  108430.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000083 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time  108431.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000084 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time  108432.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000085 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time  108433.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000086 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time  108435.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000087 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time  108436.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000080 data = dddd
+tb_design_1_integ.u_ddr3.data_task: at time  108437.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000081 data = cccc
+tb_design_1_integ.u_ddr3.data_task: at time  108438.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000082 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time  108440.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000083 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time  108441.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000084 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time  108442.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000085 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time  108443.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000086 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time  108445.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000087 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time  108465.2 ns INFO: Precharge bank   0
+tb_design_1_integ.u_ddr3.cmd_task: at time  108720.2 ns INFO: Activate  bank 0 row 0000
+tb_design_1_integ.u_ddr3.cmd_task: at time  108742.7 ns INFO: Read      bank 0 col 080, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time  108756.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000080 data = dddd
+tb_design_1_integ.u_ddr3.data_task: at time  108757.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000081 data = cccc
+tb_design_1_integ.u_ddr3.data_task: at time  108758.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000082 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time  108760.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000083 data = 1111
+tb_design_1_integ.u_ddr3.data_task: at time  108761.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000084 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time  108762.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000085 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time  108763.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000086 data = xxxx
+tb_design_1_integ.u_ddr3.data_task: at time  108765.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000087 data = xxxx
+tb_design_1_integ.u_ddr3.cmd_task: at time  108785.2 ns INFO: Precharge bank   0
+[ 108985.0 ns]   OK  S01 partial write : 11111111ccccdddd
+tb_design_1_integ.u_ddr3.cmd_task: at time  109310.2 ns INFO: Activate  bank 0 row 0000
+tb_design_1_integ.u_ddr3.cmd_task: at time  109332.7 ns INFO: Read      bank 0 col 000, auto precharge 0
+tb_design_1_integ.u_ddr3.cmd_task: at time  109342.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time  109346.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000000 data = cdef
+tb_design_1_integ.u_ddr3.data_task: at time  109347.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000001 data = 89ab
+tb_design_1_integ.u_ddr3.data_task: at time  109348.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000002 data = 4567
+tb_design_1_integ.u_ddr3.data_task: at time  109350.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000003 data = 0123
+tb_design_1_integ.u_ddr3.data_task: at time  109351.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000004 data = 3210
+tb_design_1_integ.u_ddr3.data_task: at time  109352.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000005 data = 7654
+tb_design_1_integ.u_ddr3.data_task: at time  109353.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000006 data = ba98
+tb_design_1_integ.u_ddr3.data_task: at time  109355.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000007 data = fedc
+tb_design_1_integ.u_ddr3.data_task: at time  109356.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = f00d
+tb_design_1_integ.u_ddr3.data_task: at time  109357.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = cafe
+tb_design_1_integ.u_ddr3.data_task: at time  109358.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = beef
+tb_design_1_integ.u_ddr3.data_task: at time  109360.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = dead
+tb_design_1_integ.u_ddr3.data_task: at time  109361.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = 7788
+tb_design_1_integ.u_ddr3.data_task: at time  109362.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = 5566
+tb_design_1_integ.u_ddr3.cmd_task: at time  109362.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time  109363.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = 3344
+tb_design_1_integ.u_ddr3.data_task: at time  109365.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = 1122
+tb_design_1_integ.u_ddr3.cmd_task: at time  109372.7 ns INFO: Read      bank 0 col 008, auto precharge 0
+tb_design_1_integ.u_ddr3.data_task: at time  109376.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = f00d
+tb_design_1_integ.u_ddr3.data_task: at time  109377.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = cafe
+tb_design_1_integ.u_ddr3.data_task: at time  109378.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = beef
+tb_design_1_integ.u_ddr3.data_task: at time  109380.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = dead
+tb_design_1_integ.u_ddr3.data_task: at time  109381.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = 7788
+tb_design_1_integ.u_ddr3.data_task: at time  109382.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = 5566
+tb_design_1_integ.u_ddr3.data_task: at time  109383.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = 3344
+tb_design_1_integ.u_ddr3.data_task: at time  109385.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = 1122
+tb_design_1_integ.u_ddr3.data_task: at time  109386.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000008 data = f00d
+tb_design_1_integ.u_ddr3.data_task: at time  109387.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 00000009 data = cafe
+tb_design_1_integ.u_ddr3.data_task: at time  109388.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000a data = beef
+tb_design_1_integ.u_ddr3.data_task: at time  109390.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000b data = dead
+tb_design_1_integ.u_ddr3.data_task: at time  109391.4 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000c data = 7788
+tb_design_1_integ.u_ddr3.data_task: at time  109392.7 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000d data = 5566
+tb_design_1_integ.u_ddr3.data_task: at time  109393.9 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000e data = 3344
+tb_design_1_integ.u_ddr3.data_task: at time  109395.2 ns INFO: READ @ DQS= bank = 0 row = 0000 col = 0000000f data = 1122
+tb_design_1_integ.u_ddr3.cmd_task: at time  109415.2 ns INFO: Precharge bank   0
+[ 109605.0 ns] S00 읽기 지연: 56 사이클(cpu_clk)
+[ 109605.0 ns]   OK  S00 shared read b0 : 0123456789abcdef
+[ 109605.0 ns]   OK  S00 shared read b1 : fedcba9876543210
+[ 109605.0 ns]   OK  S00 shared read b2 : deadbeefcafef00d
+[ 109605.0 ns]   OK  S00 shared read b3 : 1122334455667788
+=== TEST PASSED ===
+$finish called at time : 109805 ns : File "C:/Users/User/project_integ/project_integ.srcs/sim_1/imports/tb/tb_design_1_integ.v" Line 343
+INFO: xsimkernel Simulation Memory Usage: 89200 KB (Peak: 89200 KB), Simulation CPU Usage: 91139 ms
