@@ -1,0 +1,40 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.953503",
+   "Default View_TopLeft":"-129,-112",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0
+#  -string -flagsOSRD
+preplace port ddr3_sdram -pg 1 -lvl 5 -x 1300 -y 460 -defaultsOSRD
+preplace port S00_AXI_0 -pg 1 -lvl 0 -x -10 -y 60 -defaultsOSRD
+preplace port S01_AXI_0 -pg 1 -lvl 0 -x -10 -y 90 -defaultsOSRD
+preplace port port-id_reset -pg 1 -lvl 0 -x -10 -y 380 -defaultsOSRD
+preplace port port-id_init_calib_complete_0 -pg 1 -lvl 5 -x 1300 -y 540 -defaultsOSRD
+preplace port port-id_cpu_clk -pg 1 -lvl 0 -x -10 -y 0 -defaultsOSRD
+preplace port port-id_clk_ref_200 -pg 1 -lvl 0 -x -10 -y 30 -defaultsOSRD
+preplace port port-id_pll_locked -pg 1 -lvl 0 -x -10 -y 120 -defaultsOSRD
+preplace inst mig_7series_0 -pg 1 -lvl 4 -x 1110 -y 500 -defaultsOSRD
+preplace inst smartconnect_0 -pg 1 -lvl 3 -x 780 -y 100 -defaultsOSRD
+preplace inst rst_cpu -pg 1 -lvl 2 -x 410 -y 360 -defaultsOSRD
+preplace inst rst_mig -pg 1 -lvl 3 -x 780 -y 280 -defaultsOSRD
+preplace netloc clk_wiz_0_clk_out1 1 0 4 N 0 240 0 600 0 970J
+preplace netloc clk_wiz_0_clk_out2 1 0 4 10 500 N 500 N 500 NJ
+preplace netloc clk_wiz_0_locked 1 0 2 N 120 130
+preplace netloc mig_7series_0_init_calib_complete 1 4 1 NJ 540
+preplace netloc mig_7series_0_mmcm_locked 1 2 3 600 390 NJ 390 1230
+preplace netloc mig_7series_0_ui_clk 1 2 3 610 -10 NJ -10 1250
+preplace netloc mig_7series_0_ui_clk_sync_rst 1 2 3 610 380 NJ 380 1240
+preplace netloc reset_1 1 0 4 N 380 240 480 NJ 480 NJ
+preplace netloc rst_cpu_peripheral_aresetn 1 2 1 580 140n
+preplace netloc rst_mig_peripheral_aresetn 1 3 1 950 320n
+preplace netloc S00_AXI_0_1 1 0 3 NJ 60 NJ 60 NJ
+preplace netloc S01_AXI_0_1 1 0 3 NJ 90 NJ 90 580J
+preplace netloc mig_7series_0_DDR3 1 4 1 NJ 460
+preplace netloc smartconnect_0_M00_AXI 1 3 1 960 100n
+levelinfo -pg 1 -10 110 410 780 1110 1300
+pagesize -pg 1 -db -bbox -sgen -130 -20 1500 600
+"
+}
+{
+   "da_board_cnt":"3"
+}
