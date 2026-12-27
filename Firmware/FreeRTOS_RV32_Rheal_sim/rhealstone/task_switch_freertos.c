@@ -5,7 +5,7 @@
 
 #include "rhealstone_io.h"
 
-#define RHEAL_SWITCH_BENCHMARKS 1UL
+#define RHEAL_SWITCH_BENCHMARKS 10UL
 
 static TaskHandle_t xSwitchTask01Handle;
 static TaskHandle_t xSwitchTask02Handle;
