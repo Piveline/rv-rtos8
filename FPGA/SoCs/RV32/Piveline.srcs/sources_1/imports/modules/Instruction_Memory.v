@@ -42,7 +42,7 @@ module InstructionMemory #(
 	end
 	
 	initial begin
-		 $readmemh("./firmware_tasks.mem", data);
+		$readmemh("./firmware_RV32_Rheal_sim.mem", data);
 	end
 
 endmodule

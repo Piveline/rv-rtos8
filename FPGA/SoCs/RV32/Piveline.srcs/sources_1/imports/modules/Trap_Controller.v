@@ -41,7 +41,8 @@ module TrapController #(
     output reg mret_executed,
     output reg pth_read,
     output reg goto_mtvec,
-    output reg mret_done
+    output reg mret_done,
+    output wire trap_idle               // no trap sequence in progress (registered state, no combinational path)
 );
 
 localparam IDLE             = 4'b0000;
@@ -61,6 +62,7 @@ localparam GOTO_MRET       = 4'b1101;
 localparam IRQ_MEPC_WRITE   = 4'b1110;
 
 reg [3:0] trap_handle_state;
+assign trap_idle = (trap_handle_state == IDLE);
 reg [3:0] next_trap_handle_state;
 
 reg debug_mode_reg;
@@ -239,7 +241,7 @@ always @(*) begin
             csr_write_enable       = 1'b1;
             csr_trap_address       = 12'h341; // mepc
             csr_trap_write_data = jumpped_latch ? pc : 
-                                (WB_pc != {XLEN{1'b0}}) ? WB_pc : 
+                            //  (WB_pc != {XLEN{1'b0}}) ? WB_pc :   // removed: WB instruction is already committed, so using WB_pc as mepc re-executes it after mret
                                 (MEM_pc != {XLEN{1'b0}}) ? MEM_pc : 
                                 (EX2_pc != {XLEN{1'b0}}) ? EX2_pc : 
                                 (EXR_pc != {XLEN{1'b0}}) ? EXR_pc : 
