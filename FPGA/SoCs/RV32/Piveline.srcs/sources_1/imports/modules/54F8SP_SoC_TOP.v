@@ -18,7 +18,23 @@ module RV32IM54F8SPSoCTOP #(
     output wire        uart_tx,
  
     // Debug LEDs
-    output wire [7:0]  LED
+    output wire [7:0]  LED,
+
+    // DDR3
+    output wire [14:0] ddr3_sdram_addr,
+    output wire [2:0]  ddr3_sdram_ba,
+    output wire        ddr3_sdram_cas_n,
+    output wire [0:0]  ddr3_sdram_ck_n,
+    output wire [0:0]  ddr3_sdram_ck_p,
+    output wire [0:0]  ddr3_sdram_cke,
+    output wire [1:0]  ddr3_sdram_dm,
+    inout  wire [15:0] ddr3_sdram_dq,
+    inout  wire [1:0]  ddr3_sdram_dqs_n,
+    inout  wire [1:0]  ddr3_sdram_dqs_p,
+    output wire [0:0]  ddr3_sdram_odt,
+    output wire        ddr3_sdram_ras_n,
+    output wire        ddr3_sdram_reset_n,
+    output wire        ddr3_sdram_we_n
 );
  
     // ========================================================================
@@ -26,8 +42,9 @@ module RV32IM54F8SPSoCTOP #(
     // ========================================================================
   
     wire pixel_clk;
-    wire serial_clk;
     wire sys_clk;
+    wire tx_busy;
+    wire serial_clk;
     wire pll_locked;
  
     clk_wiz_0 pll_inst (
@@ -53,6 +70,26 @@ module RV32IM54F8SPSoCTOP #(
             rst_sys_sync <= {rst_sys_sync[1:0], 1'b0};
     end
  
+    // 200MHz reference clock for the MIG IDELAYCTRL
+    wire clk_ref_200, ref_locked;
+    clk_wiz_1 ref_pll_inst (
+        .clk_in1  (sys_clk),
+        .clk_out1 (clk_ref_200),
+        .reset    (~pll_locked),
+        .locked   (ref_locked)
+    );
+    wire all_locked = pll_locked & ref_locked;
+
+    // CPU side stays in reset until the DDR3 calibration is done
+    wire init_calib_complete, memory_ready;
+    MemoryReadySync mem_ready_sync (
+        .clk                 (sys_clk),
+        .pll_locked          (all_locked),
+        .init_calib_complete (init_calib_complete),
+        .memory_ready        (memory_ready)
+    );
+    wire cpu_reset = sys_reset | ~memory_ready;
+
     reg [2:0] rst_pix_sync;
     wire pix_reset = rst_pix_sync[2];
  
@@ -68,8 +105,8 @@ module RV32IM54F8SPSoCTOP #(
     // ========================================================================
  
     reg cpu_clk_enable;
-    always @(posedge sys_clk or posedge sys_reset) begin
-        if (sys_reset)
+    always @(posedge sys_clk or posedge cpu_reset) begin
+        if (cpu_reset)
             cpu_clk_enable <= 1'b0;
         else
             cpu_clk_enable <= 1'b1;
@@ -168,28 +205,153 @@ module RV32IM54F8SPSoCTOP #(
     wire            timer_interrupt;
     wire [XLEN-1:0] mmio_read_data;
  
-    wire            tx_busy;        // declared before first use (driven by uart_tx_inst)
+    wire [31:0] ic_araddr;
+    wire [7:0] ic_arlen;
+    wire [2:0] ic_arsize;
+    wire [1:0] ic_arburst;
+    wire ic_arvalid;
+    wire ic_arready;
+    wire [63:0] ic_rdata;
+    wire [1:0] ic_rresp;
+    wire ic_rlast;
+    wire ic_rvalid;
+    wire ic_rready;
+    wire [31:0] dc_araddr;
+    wire [7:0] dc_arlen;
+    wire [2:0] dc_arsize;
+    wire [1:0] dc_arburst;
+    wire dc_arvalid;
+    wire dc_arready;
+    wire [63:0] dc_rdata;
+    wire [1:0] dc_rresp;
+    wire dc_rlast;
+    wire dc_rvalid;
+    wire dc_rready;
+    wire [31:0] dc_awaddr;
+    wire [7:0] dc_awlen;
+    wire [2:0] dc_awsize;
+    wire [1:0] dc_awburst;
+    wire dc_awvalid;
+    wire dc_awready;
+    wire [63:0] dc_wdata;
+    wire [7:0] dc_wstrb;
+    wire dc_wlast;
+    wire dc_wvalid;
+    wire dc_wready;
+    wire [1:0] dc_bresp;
+    wire dc_bvalid;
+    wire dc_bready;
 
-    // DDR (MIG) is not connected yet: the firmware runs from the Boot ROM, which is not cached,
-    // so the instruction cache AXI master stays idle. Its inputs are tied off until the memory group's DDR is in.
+    design_1_wrapper u_mem (
+        .cpu_clk               (sys_clk),
+        .clk_ref_200           (clk_ref_200),
+        .pll_locked            (all_locked),
+        .reset                 (CPU_RESETN),
+        .init_calib_complete_0 (init_calib_complete),
+        .S00_AXI_0_araddr(ic_araddr),
+        .S00_AXI_0_arlen(ic_arlen),
+        .S00_AXI_0_arsize(ic_arsize),
+        .S00_AXI_0_arburst(ic_arburst),
+        .S00_AXI_0_arvalid(ic_arvalid),
+        .S00_AXI_0_arready(ic_arready),
+        .S00_AXI_0_rdata(ic_rdata),
+        .S00_AXI_0_rresp(ic_rresp),
+        .S00_AXI_0_rlast(ic_rlast),
+        .S00_AXI_0_rvalid(ic_rvalid),
+        .S00_AXI_0_rready(ic_rready),
+        .S00_AXI_0_arcache(4'b0011), .S00_AXI_0_arprot(3'b000), .S00_AXI_0_arlock(1'b0), .S00_AXI_0_arqos(4'b0000),
+        .S01_AXI_0_araddr(dc_araddr),
+        .S01_AXI_0_arlen(dc_arlen),
+        .S01_AXI_0_arsize(dc_arsize),
+        .S01_AXI_0_arburst(dc_arburst),
+        .S01_AXI_0_arvalid(dc_arvalid),
+        .S01_AXI_0_arready(dc_arready),
+        .S01_AXI_0_rdata(dc_rdata),
+        .S01_AXI_0_rresp(dc_rresp),
+        .S01_AXI_0_rlast(dc_rlast),
+        .S01_AXI_0_rvalid(dc_rvalid),
+        .S01_AXI_0_rready(dc_rready),
+        .S01_AXI_0_awaddr(dc_awaddr),
+        .S01_AXI_0_awlen(dc_awlen),
+        .S01_AXI_0_awsize(dc_awsize),
+        .S01_AXI_0_awburst(dc_awburst),
+        .S01_AXI_0_awvalid(dc_awvalid),
+        .S01_AXI_0_awready(dc_awready),
+        .S01_AXI_0_wdata(dc_wdata),
+        .S01_AXI_0_wstrb(dc_wstrb),
+        .S01_AXI_0_wlast(dc_wlast),
+        .S01_AXI_0_wvalid(dc_wvalid),
+        .S01_AXI_0_wready(dc_wready),
+        .S01_AXI_0_bresp(dc_bresp),
+        .S01_AXI_0_bvalid(dc_bvalid),
+        .S01_AXI_0_bready(dc_bready),
+        .S01_AXI_0_arcache(4'b0011), .S01_AXI_0_arprot(3'b000), .S01_AXI_0_arlock(1'b0), .S01_AXI_0_arqos(4'b0000),
+        .S01_AXI_0_awcache(4'b0011), .S01_AXI_0_awprot(3'b000), .S01_AXI_0_awlock(1'b0), .S01_AXI_0_awqos(4'b0000),
+        // the instruction cache never writes
+        .S00_AXI_0_awaddr(32'd0), .S00_AXI_0_awlen(8'd0), .S00_AXI_0_awsize(3'd0), .S00_AXI_0_awburst(2'd0),
+        .S00_AXI_0_awcache(4'd0), .S00_AXI_0_awprot(3'd0), .S00_AXI_0_awlock(1'b0), .S00_AXI_0_awqos(4'd0),
+        .S00_AXI_0_awvalid(1'b0), .S00_AXI_0_awready(),
+        .S00_AXI_0_wdata(64'd0), .S00_AXI_0_wstrb(8'd0), .S00_AXI_0_wlast(1'b0), .S00_AXI_0_wvalid(1'b0), .S00_AXI_0_wready(),
+        .S00_AXI_0_bresp(), .S00_AXI_0_bvalid(), .S00_AXI_0_bready(1'b1),
+        .ddr3_sdram_addr(ddr3_sdram_addr),
+        .ddr3_sdram_ba(ddr3_sdram_ba),
+        .ddr3_sdram_cas_n(ddr3_sdram_cas_n),
+        .ddr3_sdram_ck_n(ddr3_sdram_ck_n),
+        .ddr3_sdram_ck_p(ddr3_sdram_ck_p),
+        .ddr3_sdram_cke(ddr3_sdram_cke),
+        .ddr3_sdram_dm(ddr3_sdram_dm),
+        .ddr3_sdram_dq(ddr3_sdram_dq),
+        .ddr3_sdram_dqs_n(ddr3_sdram_dqs_n),
+        .ddr3_sdram_dqs_p(ddr3_sdram_dqs_p),
+        .ddr3_sdram_odt(ddr3_sdram_odt),
+        .ddr3_sdram_ras_n(ddr3_sdram_ras_n),
+        .ddr3_sdram_reset_n(ddr3_sdram_reset_n),
+        .ddr3_sdram_we_n(ddr3_sdram_we_n)
+    );
+
     RV32IM54F8SP #(.XLEN(XLEN), .ICACHE_NUM_SETS(512)) cpu (
         .clk(sys_clk),
         .clk_enable(cpu_clk_enable),
-        .reset(sys_reset),
+        .reset(cpu_reset),
         .UART_busy(tx_busy),
         .timer_interrupt_pending(timer_interrupt),
         .MMIO_read_data(mmio_read_data),
-        .instruction_cache_m_axi_arready(1'b0),
-        .instruction_cache_m_axi_rdata(64'h0),
-        .instruction_cache_m_axi_rresp(2'b00),
-        .instruction_cache_m_axi_rlast(1'b0),
-        .instruction_cache_m_axi_rvalid(1'b0),
-        .instruction_cache_m_axi_araddr(),
-        .instruction_cache_m_axi_arlen(),
-        .instruction_cache_m_axi_arsize(),
-        .instruction_cache_m_axi_arburst(),
-        .instruction_cache_m_axi_arvalid(),
-        .instruction_cache_m_axi_rready(),
+        .instruction_cache_m_axi_araddr(ic_araddr),
+        .instruction_cache_m_axi_arlen(ic_arlen),
+        .instruction_cache_m_axi_arsize(ic_arsize),
+        .instruction_cache_m_axi_arburst(ic_arburst),
+        .instruction_cache_m_axi_arvalid(ic_arvalid),
+        .instruction_cache_m_axi_arready(ic_arready),
+        .instruction_cache_m_axi_rdata(ic_rdata),
+        .instruction_cache_m_axi_rresp(ic_rresp),
+        .instruction_cache_m_axi_rlast(ic_rlast),
+        .instruction_cache_m_axi_rvalid(ic_rvalid),
+        .instruction_cache_m_axi_rready(ic_rready),
+        .data_cache_m_axi_araddr(dc_araddr),
+        .data_cache_m_axi_arlen(dc_arlen),
+        .data_cache_m_axi_arsize(dc_arsize),
+        .data_cache_m_axi_arburst(dc_arburst),
+        .data_cache_m_axi_arvalid(dc_arvalid),
+        .data_cache_m_axi_arready(dc_arready),
+        .data_cache_m_axi_rdata(dc_rdata),
+        .data_cache_m_axi_rresp(dc_rresp),
+        .data_cache_m_axi_rlast(dc_rlast),
+        .data_cache_m_axi_rvalid(dc_rvalid),
+        .data_cache_m_axi_rready(dc_rready),
+        .data_cache_m_axi_awaddr(dc_awaddr),
+        .data_cache_m_axi_awlen(dc_awlen),
+        .data_cache_m_axi_awsize(dc_awsize),
+        .data_cache_m_axi_awburst(dc_awburst),
+        .data_cache_m_axi_awvalid(dc_awvalid),
+        .data_cache_m_axi_awready(dc_awready),
+        .data_cache_m_axi_wdata(dc_wdata),
+        .data_cache_m_axi_wstrb(dc_wstrb),
+        .data_cache_m_axi_wlast(dc_wlast),
+        .data_cache_m_axi_wvalid(dc_wvalid),
+        .data_cache_m_axi_wready(dc_wready),
+        .data_cache_m_axi_bresp(dc_bresp),
+        .data_cache_m_axi_bvalid(dc_bvalid),
+        .data_cache_m_axi_bready(dc_bready),
 
         .retire_instruction(retire_instruction),
         .MMIO_data_memory_write_data(cpu_mmio_write_data),
@@ -212,7 +374,7 @@ module RV32IM54F8SPSoCTOP #(
     MMIOInterface #(.XLEN(XLEN)) mmio (
         .clk            (sys_clk),
         .clk_enable     (cpu_clk_enable),
-        .reset          (sys_reset),
+        .reset          (cpu_reset),
  
         // CPU bus
         .address        (cpu_mmio_address),
@@ -249,7 +411,7 @@ module RV32IM54F8SPSoCTOP #(
         .TICK_FREQ (1_000)
     ) clint_inst (
         .clk            (sys_clk),
-        .rst            (sys_reset),
+        .rst            (cpu_reset),
         .write_enable   (clint_we),
         .write_data     (cpu_mmio_write_data),
         .write_address  (cpu_mmio_address),
@@ -262,11 +424,9 @@ module RV32IM54F8SPSoCTOP #(
     // 10. UART TX (sys_clk domain)
     // ========================================================================
  
-    // tx_busy is declared above (before the CPU instance)
- 
     UARTTX uart_tx_inst (
         .clk      (sys_clk),
-        .reset    (sys_reset),
+        .reset    (cpu_reset),
         .tx_start (uart_tx_start),
         .tx_data  (uart_tx_data),
         .tx       (uart_tx),
@@ -389,7 +549,7 @@ module RV32IM54F8SPSoCTOP #(
     assign LED[0]   = cpu_clk_enable;
     assign LED[1]   = timer_interrupt;
     assign LED[2]   = kb_new_data;
-    assign LED[3]   = inhibit_done;
+    assign LED[3]   = memory_ready;
     assign LED[7:4] = kb_scancode_sys[3:0];
  
 endmodule
