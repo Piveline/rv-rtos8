@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_soc_ddr_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="dvi_constants" />
+            <top_module name="glbl" />
+            <top_module name="tb_soc_ddr" />
+            <top_module name="vcomponents" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="114,587.942130 ns"></ZoomStartTime>
+      <ZoomEndTime time="122,732.942131 ns"></ZoomEndTime>
+      <Cursor1Time time="117,397.942130 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="264"></NameColumnWidth>
+      <ValueColumnWidth column_width="212"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="67" />
+   <wave_markers>
+      <marker time="106684000" label="CPU_START" />
+      <marker time="111830000" label="FIRST_READ" />
+      <marker time="112544000" label="RESULT0" />
+      <marker time="125934000" label="INSTR_RESULT" />
+   </wave_markers>
+   <wvobject fp_name="/tb_soc_ddr/clk100" type="logic">
+      <obj_property name="ElementShortName">clk100</obj_property>
+      <obj_property name="ObjectShortName">clk100</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/resetn" type="logic">
+      <obj_property name="ElementShortName">resetn</obj_property>
+      <obj_property name="ObjectShortName">resetn</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ps2_clk" type="logic">
+      <obj_property name="ElementShortName">ps2_clk</obj_property>
+      <obj_property name="ObjectShortName">ps2_clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ps2_data" type="logic">
+      <obj_property name="ElementShortName">ps2_data</obj_property>
+      <obj_property name="ObjectShortName">ps2_data</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/hdmi_p" type="array">
+      <obj_property name="ElementShortName">hdmi_p[2:0]</obj_property>
+      <obj_property name="ObjectShortName">hdmi_p[2:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/hdmi_n" type="array">
+      <obj_property name="ElementShortName">hdmi_n[2:0]</obj_property>
+      <obj_property name="ObjectShortName">hdmi_n[2:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/hdmi_clk_p" type="logic">
+      <obj_property name="ElementShortName">hdmi_clk_p</obj_property>
+      <obj_property name="ObjectShortName">hdmi_clk_p</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/hdmi_clk_n" type="logic">
+      <obj_property name="ElementShortName">hdmi_clk_n</obj_property>
+      <obj_property name="ObjectShortName">hdmi_clk_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/uart_tx" type="logic">
+      <obj_property name="ElementShortName">uart_tx</obj_property>
+      <obj_property name="ObjectShortName">uart_tx</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/led" type="array">
+      <obj_property name="ElementShortName">led[7:0]</obj_property>
+      <obj_property name="ObjectShortName">led[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ddr3_addr" type="array">
+      <obj_property name="ElementShortName">ddr3_addr[14:0]</obj_property>
+      <obj_property name="ObjectShortName">ddr3_addr[14:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ddr3_ba" type="array">
+      <obj_property name="ElementShortName">ddr3_ba[2:0]</obj_property>
+      <obj_property name="ObjectShortName">ddr3_ba[2:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ddr3_cas_n" type="logic">
+      <obj_property name="ElementShortName">ddr3_cas_n</obj_property>
+      <obj_property name="ObjectShortName">ddr3_cas_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ddr3_ras_n" type="logic">
+      <obj_property name="ElementShortName">ddr3_ras_n</obj_property>
+      <obj_property name="ObjectShortName">ddr3_ras_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ddr3_we_n" type="logic">
+      <obj_property name="ElementShortName">ddr3_we_n</obj_property>
+      <obj_property name="ObjectShortName">ddr3_we_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ddr3_reset_n" type="logic">
+      <obj_property name="ElementShortName">ddr3_reset_n</obj_property>
+      <obj_property name="ObjectShortName">ddr3_reset_n</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ddr3_ck_n" type="array">
+      <obj_property name="ElementShortName">ddr3_ck_n[0:0]</obj_property>
+      <obj_property name="ObjectShortName">ddr3_ck_n[0:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ddr3_ck_p" type="array">
+      <obj_property name="ElementShortName">ddr3_ck_p[0:0]</obj_property>
+      <obj_property name="ObjectShortName">ddr3_ck_p[0:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ddr3_cke" type="array">
+      <obj_property name="ElementShortName">ddr3_cke[0:0]</obj_property>
+      <obj_property name="ObjectShortName">ddr3_cke[0:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ddr3_odt" type="array">
+      <obj_property name="ElementShortName">ddr3_odt[0:0]</obj_property>
+      <obj_property name="ObjectShortName">ddr3_odt[0:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ddr3_dm" type="array">
+      <obj_property name="ElementShortName">ddr3_dm[1:0]</obj_property>
+      <obj_property name="ObjectShortName">ddr3_dm[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ddr3_dq" type="array">
+      <obj_property name="ElementShortName">ddr3_dq[15:0]</obj_property>
+      <obj_property name="ObjectShortName">ddr3_dq[15:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ddr3_dqs_n" type="array">
+      <obj_property name="ElementShortName">ddr3_dqs_n[1:0]</obj_property>
+      <obj_property name="ObjectShortName">ddr3_dqs_n[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ddr3_dqs_p" type="array">
+      <obj_property name="ElementShortName">ddr3_dqs_p[1:0]</obj_property>
+      <obj_property name="ObjectShortName">ddr3_dqs_p[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/prog" type="array">
+      <obj_property name="ElementShortName">prog[0:74][31:0]</obj_property>
+      <obj_property name="ObjectShortName">prog[0:74][31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/i" type="array">
+      <obj_property name="ElementShortName">i[31:0]</obj_property>
+      <obj_property name="ObjectShortName">i[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/expected" type="array">
+      <obj_property name="ElementShortName">expected[0:5][31:0]</obj_property>
+      <obj_property name="ObjectShortName">expected[0:5][31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/errors" type="array">
+      <obj_property name="ElementShortName">errors[31:0]</obj_property>
+      <obj_property name="ObjectShortName">errors[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/seen" type="array">
+      <obj_property name="ElementShortName">seen[5:0]</obj_property>
+      <obj_property name="ObjectShortName">seen[5:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/n_dc_ar" type="array">
+      <obj_property name="ElementShortName">n_dc_ar[31:0]</obj_property>
+      <obj_property name="ObjectShortName">n_dc_ar[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/n_dc_aw" type="array">
+      <obj_property name="ElementShortName">n_dc_aw[31:0]</obj_property>
+      <obj_property name="ObjectShortName">n_dc_aw[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/n_ic_ar" type="array">
+      <obj_property name="ElementShortName">n_ic_ar[31:0]</obj_property>
+      <obj_property name="ObjectShortName">n_ic_ar[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dc_wait" type="array">
+      <obj_property name="ElementShortName">dc_wait[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dc_wait[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ic_wait" type="array">
+      <obj_property name="ElementShortName">ic_wait[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ic_wait[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dc_latency" type="array">
+      <obj_property name="ElementShortName">dc_latency[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dc_latency[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ic_latency" type="array">
+      <obj_property name="ElementShortName">ic_latency[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ic_latency[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dc_timing" type="logic">
+      <obj_property name="ElementShortName">dc_timing</obj_property>
+      <obj_property name="ObjectShortName">dc_timing</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/ic_timing" type="logic">
+      <obj_property name="ElementShortName">ic_timing</obj_property>
+      <obj_property name="ObjectShortName">ic_timing</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/idx" type="array">
+      <obj_property name="ElementShortName">idx[31:0]</obj_property>
+      <obj_property name="ObjectShortName">idx[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/PROG_LEN" type="array">
+      <obj_property name="ElementShortName">PROG_LEN[31:0]</obj_property>
+      <obj_property name="ObjectShortName">PROG_LEN[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/sys_clk" type="logic">
+      <obj_property name="ElementShortName">sys_clk</obj_property>
+      <obj_property name="ObjectShortName">sys_clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/init_calib_complete" type="logic">
+      <obj_property name="ElementShortName">init_calib_complete</obj_property>
+      <obj_property name="ObjectShortName">init_calib_complete</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/memory_ready" type="logic">
+      <obj_property name="ElementShortName">memory_ready</obj_property>
+      <obj_property name="ObjectShortName">memory_ready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/cpu_reset" type="logic">
+      <obj_property name="ElementShortName">cpu_reset</obj_property>
+      <obj_property name="ObjectShortName">cpu_reset</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/cpu_clk_enable" type="logic">
+      <obj_property name="ElementShortName">cpu_clk_enable</obj_property>
+      <obj_property name="ObjectShortName">cpu_clk_enable</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/cpu/data_cache_cpu_busy" type="logic">
+      <obj_property name="ElementShortName">data_cache_cpu_busy</obj_property>
+      <obj_property name="ObjectShortName">data_cache_cpu_busy</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/dc_arvalid" type="logic">
+      <obj_property name="ElementShortName">dc_arvalid</obj_property>
+      <obj_property name="ObjectShortName">dc_arvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/dc_arready" type="logic">
+      <obj_property name="ElementShortName">dc_arready</obj_property>
+      <obj_property name="ObjectShortName">dc_arready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/dc_araddr" type="array">
+      <obj_property name="ElementShortName">dc_araddr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dc_araddr[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/dc_rvalid" type="logic">
+      <obj_property name="ElementShortName">dc_rvalid</obj_property>
+      <obj_property name="ObjectShortName">dc_rvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/dc_rlast" type="logic">
+      <obj_property name="ElementShortName">dc_rlast</obj_property>
+      <obj_property name="ObjectShortName">dc_rlast</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/dc_rdata" type="array">
+      <obj_property name="ElementShortName">dc_rdata[63:0]</obj_property>
+      <obj_property name="ObjectShortName">dc_rdata[63:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/dc_rresp" type="array">
+      <obj_property name="ElementShortName">dc_rresp[1:0]</obj_property>
+      <obj_property name="ObjectShortName">dc_rresp[1:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/dc_awvalid" type="logic">
+      <obj_property name="ElementShortName">dc_awvalid</obj_property>
+      <obj_property name="ObjectShortName">dc_awvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/dc_awaddr" type="array">
+      <obj_property name="ElementShortName">dc_awaddr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dc_awaddr[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/dc_wvalid" type="logic">
+      <obj_property name="ElementShortName">dc_wvalid</obj_property>
+      <obj_property name="ObjectShortName">dc_wvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/dc_wlast" type="logic">
+      <obj_property name="ElementShortName">dc_wlast</obj_property>
+      <obj_property name="ObjectShortName">dc_wlast</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/dc_wdata" type="array">
+      <obj_property name="ElementShortName">dc_wdata[63:0]</obj_property>
+      <obj_property name="ObjectShortName">dc_wdata[63:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/dc_bvalid" type="logic">
+      <obj_property name="ElementShortName">dc_bvalid</obj_property>
+      <obj_property name="ObjectShortName">dc_bvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/dc_bresp" type="array">
+      <obj_property name="ElementShortName">dc_bresp[1:0]</obj_property>
+      <obj_property name="ObjectShortName">dc_bresp[1:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/cpu/pc" type="array">
+      <obj_property name="ElementShortName">pc[31:0]</obj_property>
+      <obj_property name="ObjectShortName">pc[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/cpu/instruction_cache_cpu_busy" type="logic">
+      <obj_property name="ElementShortName">instruction_cache_cpu_busy</obj_property>
+      <obj_property name="ObjectShortName">instruction_cache_cpu_busy</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/ic_arvalid" type="logic">
+      <obj_property name="ElementShortName">ic_arvalid</obj_property>
+      <obj_property name="ObjectShortName">ic_arvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/ic_araddr" type="array">
+      <obj_property name="ElementShortName">ic_araddr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ic_araddr[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/ic_rvalid" type="logic">
+      <obj_property name="ElementShortName">ic_rvalid</obj_property>
+      <obj_property name="ObjectShortName">ic_rvalid</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/ic_rlast" type="logic">
+      <obj_property name="ElementShortName">ic_rlast</obj_property>
+      <obj_property name="ObjectShortName">ic_rlast</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_soc_ddr/dut/ic_rdata" type="array">
+      <obj_property name="ElementShortName">ic_rdata[63:0]</obj_property>
+      <obj_property name="ObjectShortName">ic_rdata[63:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+</wave_config>
