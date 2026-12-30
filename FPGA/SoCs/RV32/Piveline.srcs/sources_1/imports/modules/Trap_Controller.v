@@ -296,7 +296,6 @@ always @(*) begin
             trap_csr_access  = 1'b1;
             csr_trap_address = 12'h305; // mtvec
             pth_read         = 1'b1;
-            goto_mtvec=1'b1;
             trap_target      = csr_read_data;
 
             if (latched_trap_status == `TRAP_MISALIGNED_INSTRUCTION)
