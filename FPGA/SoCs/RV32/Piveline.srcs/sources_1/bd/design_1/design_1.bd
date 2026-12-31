@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x75A47BF6319AAB16",
+      "boundary_crc": "0xCFA28DB6B3F41B15",
       "device": "xc7a200tsbg484-1",
       "gen_directory": "../../../../Piveline.gen/sources_1/bd/design_1",
       "name": "design_1",
@@ -15,7 +15,10 @@
       "smartconnect_0": "",
       "rst_cpu": "",
       "rst_mig": "",
-      "RV32CoreWrapper_0": ""
+      "RV32CoreWrapper_0": "",
+      "MMIOInterface_0": "",
+      "clint_0": "",
+      "UARTTX_0": ""
     },
     "interface_ports": {
       "ddr3_sdram": {
@@ -232,17 +235,6 @@
       "pll_locked": {
         "direction": "I"
       },
-      "timer_interrupt_pending_0": {
-        "direction": "I"
-      },
-      "UART_busy_0": {
-        "direction": "I"
-      },
-      "MMIO_data_memory_address_0": {
-        "direction": "O",
-        "left": "31",
-        "right": "0"
-      },
       "clk_enable_0": {
         "direction": "I"
       },
@@ -259,17 +251,45 @@
           }
         }
       },
-      "MMIO_data_memory_write_data_0": {
+      "vram_we_0": {
+        "direction": "O"
+      },
+      "vram_addr_0": {
         "direction": "O",
-        "left": "31",
+        "left": "11",
         "right": "0"
       },
-      "MMIO_read_data_0": {
+      "vram_data_0": {
+        "direction": "O",
+        "left": "7",
+        "right": "0"
+      },
+      "kb_scancode_0": {
         "direction": "I",
-        "left": "31",
+        "left": "7",
         "right": "0"
       },
-      "MMIO_data_memory_write_enable_0": {
+      "kb_new_data_0": {
+        "direction": "I"
+      },
+      "kb_ack_0": {
+        "direction": "O"
+      },
+      "timer_interrupt_0": {
+        "type": "intr",
+        "direction": "O",
+        "parameters": {
+          "PortWidth": {
+            "value": "1",
+            "value_src": "default_prop"
+          },
+          "SENSITIVITY": {
+            "value": "LEVEL_HIGH",
+            "value_src": "const_prop"
+          }
+        }
+      },
+      "tx_0": {
         "direction": "O"
       }
     },
@@ -970,7 +990,17 @@
             "direction": "I"
           },
           "timer_interrupt_pending": {
-            "direction": "I"
+            "direction": "I",
+            "parameters": {
+              "SENSITIVITY": {
+                "value": "LEVEL_HIGH",
+                "value_src": "const_prop"
+              },
+              "PortWidth": {
+                "value": "1",
+                "value_src": "default_prop"
+              }
+            }
           },
           "MMIO_read_data": {
             "direction": "I",
@@ -1003,6 +1033,250 @@
             }
           }
         }
+      },
+      "MMIOInterface_0": {
+        "vlnv": "xilinx.com:module_ref:MMIOInterface:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_MMIOInterface_0_0",
+        "xci_path": "ip\\design_1_MMIOInterface_0_0\\design_1_MMIOInterface_0_0.xci",
+        "inst_hier_path": "MMIOInterface_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "MMIOInterface",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "reset",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "design_1_cpu_clk",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "clk_enable": {
+            "direction": "I"
+          },
+          "reset": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "user_prop"
+              }
+            }
+          },
+          "address": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "write_data": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "write_enable": {
+            "direction": "I"
+          },
+          "mmio_read_data": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "uart_busy": {
+            "direction": "I"
+          },
+          "uart_tx_data": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          },
+          "uart_tx_start": {
+            "direction": "O"
+          },
+          "clint_read_data": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "clint_we": {
+            "direction": "O"
+          },
+          "vram_we": {
+            "direction": "O"
+          },
+          "vram_addr": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "vram_data": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          },
+          "kb_scancode": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "kb_new_data": {
+            "direction": "I"
+          },
+          "kb_ack": {
+            "direction": "O"
+          }
+        }
+      },
+      "clint_0": {
+        "vlnv": "xilinx.com:module_ref:clint:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_clint_0_0",
+        "xci_path": "ip\\design_1_clint_0_0\\design_1_clint_0_0.xci",
+        "inst_hier_path": "clint_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "clint",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "rst",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "design_1_cpu_clk",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "rst": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "user_prop"
+              }
+            }
+          },
+          "write_enable": {
+            "direction": "I"
+          },
+          "write_data": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "write_address": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "read_address": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "read_data": {
+            "direction": "O",
+            "left": "31",
+            "right": "0"
+          },
+          "timer_interrupt": {
+            "type": "intr",
+            "direction": "O",
+            "parameters": {
+              "SENSITIVITY": {
+                "value": "LEVEL_HIGH",
+                "value_src": "constant"
+              },
+              "PortWidth": {
+                "value": "1",
+                "value_src": "default_prop"
+              }
+            }
+          }
+        }
+      },
+      "UARTTX_0": {
+        "vlnv": "xilinx.com:module_ref:UARTTX:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_UARTTX_0_0",
+        "xci_path": "ip\\design_1_UARTTX_0_0\\design_1_UARTTX_0_0.xci",
+        "inst_hier_path": "UARTTX_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "UARTTX",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "reset",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "100000000",
+                "value_src": "user_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "design_1_cpu_clk",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "reset": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "user_prop"
+              }
+            }
+          },
+          "tx_start": {
+            "direction": "I"
+          },
+          "tx_data": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "tx": {
+            "direction": "O"
+          },
+          "tx_busy": {
+            "direction": "O"
+          }
+        }
       }
     },
     "interface_nets": {
@@ -1032,40 +1306,106 @@
       }
     },
     "nets": {
-      "MMIO_read_data_0_1": {
+      "MMIOInterface_0_clint_we": {
         "ports": [
-          "MMIO_read_data_0",
+          "MMIOInterface_0/clint_we",
+          "clint_0/write_enable"
+        ]
+      },
+      "MMIOInterface_0_kb_ack": {
+        "ports": [
+          "MMIOInterface_0/kb_ack",
+          "kb_ack_0"
+        ]
+      },
+      "MMIOInterface_0_mmio_read_data": {
+        "ports": [
+          "MMIOInterface_0/mmio_read_data",
           "RV32CoreWrapper_0/MMIO_read_data"
+        ]
+      },
+      "MMIOInterface_0_uart_tx_data": {
+        "ports": [
+          "MMIOInterface_0/uart_tx_data",
+          "UARTTX_0/tx_data"
+        ]
+      },
+      "MMIOInterface_0_uart_tx_start": {
+        "ports": [
+          "MMIOInterface_0/uart_tx_start",
+          "UARTTX_0/tx_start"
+        ]
+      },
+      "MMIOInterface_0_vram_addr": {
+        "ports": [
+          "MMIOInterface_0/vram_addr",
+          "vram_addr_0"
+        ]
+      },
+      "MMIOInterface_0_vram_data": {
+        "ports": [
+          "MMIOInterface_0/vram_data",
+          "vram_data_0"
+        ]
+      },
+      "MMIOInterface_0_vram_we": {
+        "ports": [
+          "MMIOInterface_0/vram_we",
+          "vram_we_0"
         ]
       },
       "RV32CoreWrapper_0_MMIO_data_memory_address": {
         "ports": [
           "RV32CoreWrapper_0/MMIO_data_memory_address",
-          "MMIO_data_memory_address_0"
+          "MMIOInterface_0/address",
+          "clint_0/write_address",
+          "clint_0/read_address"
         ]
       },
       "RV32CoreWrapper_0_MMIO_data_memory_write_data": {
         "ports": [
           "RV32CoreWrapper_0/MMIO_data_memory_write_data",
-          "MMIO_data_memory_write_data_0"
+          "MMIOInterface_0/write_data",
+          "clint_0/write_data"
         ]
       },
       "RV32CoreWrapper_0_MMIO_data_memory_write_enable": {
         "ports": [
           "RV32CoreWrapper_0/MMIO_data_memory_write_enable",
-          "MMIO_data_memory_write_enable_0"
+          "MMIOInterface_0/write_enable"
         ]
       },
-      "UART_busy_0_1": {
+      "UARTTX_0_tx": {
         "ports": [
-          "UART_busy_0",
-          "RV32CoreWrapper_0/UART_busy"
+          "UARTTX_0/tx",
+          "tx_0"
+        ]
+      },
+      "UARTTX_0_tx_busy": {
+        "ports": [
+          "UARTTX_0/tx_busy",
+          "RV32CoreWrapper_0/UART_busy",
+          "MMIOInterface_0/uart_busy"
+        ]
+      },
+      "clint_0_read_data": {
+        "ports": [
+          "clint_0/read_data",
+          "MMIOInterface_0/clint_read_data"
+        ]
+      },
+      "clint_0_timer_interrupt": {
+        "ports": [
+          "clint_0/timer_interrupt",
+          "timer_interrupt_0",
+          "RV32CoreWrapper_0/timer_interrupt_pending"
         ]
       },
       "clk_enable_0_1": {
         "ports": [
           "clk_enable_0",
-          "RV32CoreWrapper_0/clk_enable"
+          "RV32CoreWrapper_0/clk_enable",
+          "MMIOInterface_0/clk_enable"
         ]
       },
       "clk_wiz_0_clk_out1": {
@@ -1074,7 +1414,10 @@
           "smartconnect_0/aclk",
           "mig_7series_0/sys_clk_i",
           "rst_cpu/slowest_sync_clk",
-          "RV32CoreWrapper_0/clk"
+          "RV32CoreWrapper_0/clk",
+          "UARTTX_0/clk",
+          "clint_0/clk",
+          "MMIOInterface_0/clk"
         ]
       },
       "clk_wiz_0_clk_out2": {
@@ -1087,6 +1430,18 @@
         "ports": [
           "pll_locked",
           "rst_cpu/dcm_locked"
+        ]
+      },
+      "kb_new_data_0_1": {
+        "ports": [
+          "kb_new_data_0",
+          "MMIOInterface_0/kb_new_data"
+        ]
+      },
+      "kb_scancode_0_1": {
+        "ports": [
+          "kb_scancode_0",
+          "MMIOInterface_0/kb_scancode"
         ]
       },
       "mig_7series_0_init_calib_complete": {
@@ -1117,7 +1472,10 @@
       "reset_0_1": {
         "ports": [
           "reset_0",
-          "RV32CoreWrapper_0/reset"
+          "RV32CoreWrapper_0/reset",
+          "UARTTX_0/reset",
+          "MMIOInterface_0/reset",
+          "clint_0/rst"
         ]
       },
       "reset_1": {
@@ -1137,12 +1495,6 @@
         "ports": [
           "rst_mig/peripheral_aresetn",
           "mig_7series_0/aresetn"
-        ]
-      },
-      "timer_interrupt_pending_0_1": {
-        "ports": [
-          "timer_interrupt_pending_0",
-          "RV32CoreWrapper_0/timer_interrupt_pending"
         ]
       }
     },

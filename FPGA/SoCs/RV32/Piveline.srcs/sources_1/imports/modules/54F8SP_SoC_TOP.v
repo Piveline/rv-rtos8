@@ -43,7 +43,6 @@ module RV32IM54F8SPSoCTOP #(
   
     wire pixel_clk;
     wire sys_clk;
-    wire tx_busy;
     wire serial_clk;
     wire pll_locked;
  
@@ -195,16 +194,15 @@ module RV32IM54F8SPSoCTOP #(
     );
  
     // ========================================================================
-    // 7. CPU Core + Memory Block Design (sys_clk domain)
+    // 7. CPU Core + Memory + MMIO / CLINT / UART Block Design (sys_clk domain)
     // ========================================================================
  
-    wire [XLEN-1:0] cpu_mmio_address;
-    wire [XLEN-1:0] cpu_mmio_write_data;
-    wire            cpu_mmio_write_enable;
-    wire            timer_interrupt;
-    wire [XLEN-1:0] mmio_read_data;
+    wire        timer_interrupt;
+    wire        vram_we;
+    wire [11:0] vram_addr;
+    wire [7:0]  vram_data;
  
-    // Block Design : core + caches + SmartConnect + MIG
+    // Block Design : core + caches + SmartConnect + MIG + MMIO + CLINT + UART
     design_1_wrapper block_design (
         // Memory
         .cpu_clk(sys_clk),
@@ -216,12 +214,22 @@ module RV32IM54F8SPSoCTOP #(
         // Core
         .clk_enable_0(cpu_clk_enable),
         .reset_0(cpu_reset),
-        .UART_busy_0(tx_busy),
-        .timer_interrupt_pending_0(timer_interrupt),
-        .MMIO_read_data_0(mmio_read_data),
-        .MMIO_data_memory_write_data_0(cpu_mmio_write_data),
-        .MMIO_data_memory_address_0(cpu_mmio_address),
-        .MMIO_data_memory_write_enable_0(cpu_mmio_write_enable),
+
+        // CLINT
+        .timer_interrupt_0(timer_interrupt),
+
+        // UART
+        .tx_0(uart_tx),
+
+        // VRAM
+        .vram_we_0(vram_we),
+        .vram_addr_0(vram_addr),
+        .vram_data_0(vram_data),
+
+        // Keyboard
+        .kb_scancode_0(kb_scancode_sys),
+        .kb_new_data_0(kb_new_data),
+        .kb_ack_0(kb_ack),
 
         // DDR3
         .ddr3_sdram_addr(ddr3_sdram_addr),
@@ -241,81 +249,7 @@ module RV32IM54F8SPSoCTOP #(
     );
 
     // ========================================================================
-    // 8. MMIO Interface 
-    // ========================================================================
- 
-    wire       clint_we;
-    wire       vram_we;
-    wire [11:0] vram_addr;
-    wire [7:0]  vram_data;
-    wire [7:0]  uart_tx_data;
-    wire        uart_tx_start;
-    wire [31:0] clint_read_data;
- 
-    MMIOInterface #(.XLEN(XLEN)) mmio (
-        .clk            (sys_clk),
-        .clk_enable     (cpu_clk_enable),
-        .reset          (cpu_reset),
- 
-        // CPU bus
-        .address        (cpu_mmio_address),
-        .write_data     (cpu_mmio_write_data),
-        .write_enable   (cpu_mmio_write_enable),
-        .mmio_read_data (mmio_read_data),
- 
-        // UART
-        .uart_busy      (tx_busy),
-        .uart_tx_data   (uart_tx_data),
-        .uart_tx_start  (uart_tx_start),
- 
-        // CLINT
-        .clint_read_data (clint_read_data),
-        .clint_we        (clint_we),
- 
-        // VRAM
-        .vram_we    (vram_we),
-        .vram_addr  (vram_addr),
-        .vram_data  (vram_data),
- 
-        // Keyboard
-        .kb_scancode (kb_scancode_sys),
-        .kb_new_data (kb_new_data),
-        .kb_ack      (kb_ack)
-    );
- 
-    // ========================================================================
-    // 9. CLINT (sys_clk domain)
-    // ========================================================================
- 
-    clint #(
-        .CLK_FREQ  (100_000_000),
-        .TICK_FREQ (1_000)
-    ) clint_inst (
-        .clk            (sys_clk),
-        .rst            (cpu_reset),
-        .write_enable   (clint_we),
-        .write_data     (cpu_mmio_write_data),
-        .write_address  (cpu_mmio_address),
-        .read_address   (cpu_mmio_address),
-        .read_data      (clint_read_data),
-        .timer_interrupt (timer_interrupt)
-    );
- 
-    // ========================================================================
-    // 10. UART TX (sys_clk domain)
-    // ========================================================================
- 
-    UARTTX uart_tx_inst (
-        .clk      (sys_clk),
-        .reset    (cpu_reset),
-        .tx_start (uart_tx_start),
-        .tx_data  (uart_tx_data),
-        .tx       (uart_tx),
-        .tx_busy  (tx_busy)
-    );
- 
-    // ========================================================================
-    // 11. Dual-Port VRAM 
+    // 8. Dual-Port VRAM 
     // ========================================================================
  
     wire [6:0]  vga_col;
@@ -335,7 +269,7 @@ module RV32IM54F8SPSoCTOP #(
     );
  
     // ========================================================================
-    // 12. Font ROM
+    // 9. Font ROM
     // ========================================================================
  
     wire [7:0] font_char;
@@ -349,7 +283,7 @@ module RV32IM54F8SPSoCTOP #(
     );
  
     // ========================================================================
-    // 13. VGA Controller (pixel_clk domain)
+    // 10. VGA Controller (pixel_clk domain)
     // ========================================================================
  
     wire [3:0] vga_r, vga_g, vga_b;
@@ -372,7 +306,7 @@ module RV32IM54F8SPSoCTOP #(
     );
  
     // ========================================================================
-    // 14. RGB
+    // 11. RGB
     // ========================================================================
  
     wire [7:0] r8 = {vga_r, vga_r};
@@ -381,7 +315,7 @@ module RV32IM54F8SPSoCTOP #(
     wire [23:0] vid_data = {r8, b8, g8};
  
     // ========================================================================
-    // 15. Video Active 
+    // 12. Video Active 
     // ========================================================================
  
     reg [9:0] h_cnt, v_cnt;
@@ -406,7 +340,7 @@ module RV32IM54F8SPSoCTOP #(
     end
  
     // ========================================================================
-    // 16. rgb2dvi - HDMI TMDS Encoder
+    // 13. rgb2dvi - HDMI TMDS Encoder
     // ========================================================================
  
     rgb2dvi_0 hdmi_encoder (
@@ -424,7 +358,7 @@ module RV32IM54F8SPSoCTOP #(
     );
  
     // ========================================================================
-    // 17. Debug LEDs
+    // 14. Debug LEDs
     // ========================================================================
  
     assign LED[0]   = cpu_clk_enable;

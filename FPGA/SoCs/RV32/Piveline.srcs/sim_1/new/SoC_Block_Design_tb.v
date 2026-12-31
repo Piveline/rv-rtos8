@@ -1,14 +1,18 @@
 `timescale 1ps / 1ps
 
 /*
- * SoC Block Design testbench (core + caches + SmartConnect + MIG + DDR3 model)
- * - DUT : RV32IM54F8SPSoCTOP, the core is on the Block Design (RV32CoreWrapper_0)
+ * SoC Block Design testbench (core + caches + SmartConnect + MIG + MMIO + CLINT + UART)
+ * - DUT : RV32IM54F8SPSoCTOP, the core, MMIO, CLINT and UART are on the Block Design
  * - DDR3 : ddr3_model.sv (Micron model used for the memory block simulation)
  * - A small program is written into the instruction memory instead of the firmware
  * - Checks
  *   result 0 : store, byte store and load through the data cache
  *   result 1 ~ 4 : three addresses of the same set, so dirty lines go to DDR3 and come back
  *   result 5 : code stored in DDR3 is fetched through the instruction cache
+ *   result 6 : CLINT mtimecmp write and read
+ *   result 7 : UART busy after a byte is sent, and the byte on the uart_tx pin
+ *   result 8 ~ 9 : keyboard scancode and new data (values are forced on the TOP wires)
+ *   VRAM write, keyboard acknowledge, timer interrupt to the core and to LED[1]
  *   no AXI request before the calibration is done, BRESP / RRESP are always OKAY
  */
 
@@ -16,7 +20,7 @@
 
 module SoC_Block_Design_tb;
 
-    localparam PROG_LEN = 75;
+    localparam PROG_LEN = 100;
 
     reg clk100 = 1'b0;
     always #5000 clk100 = ~clk100;           // 100MHz
@@ -39,26 +43,26 @@ module SoC_Block_Design_tb;
     wire [1:0]  ddr3_dqs_n, ddr3_dqs_p;
 
     RV32IM54F8SPSoCTOP dut (
-        .CLK100MHZ (clk100), .CPU_RESETN (resetn),
-        .PS2_CLK (ps2_clk), .PS2_DATA (ps2_data),
-        .HDMI_TX_P (hdmi_p), .HDMI_TX_N (hdmi_n),
-        .HDMI_TX_CLK_P (hdmi_clk_p), .HDMI_TX_CLK_N (hdmi_clk_n),
-        .uart_tx (uart_tx), .LED (led),
-        .ddr3_sdram_addr (ddr3_addr), .ddr3_sdram_ba (ddr3_ba),
-        .ddr3_sdram_cas_n (ddr3_cas_n), .ddr3_sdram_ck_n (ddr3_ck_n),
-        .ddr3_sdram_ck_p (ddr3_ck_p), .ddr3_sdram_cke (ddr3_cke),
-        .ddr3_sdram_dm (ddr3_dm), .ddr3_sdram_dq (ddr3_dq),
-        .ddr3_sdram_dqs_n (ddr3_dqs_n), .ddr3_sdram_dqs_p (ddr3_dqs_p),
-        .ddr3_sdram_odt (ddr3_odt), .ddr3_sdram_ras_n (ddr3_ras_n),
-        .ddr3_sdram_reset_n (ddr3_reset_n), .ddr3_sdram_we_n (ddr3_we_n)
+        .CLK100MHZ(clk100), .CPU_RESETN(resetn),
+        .PS2_CLK(ps2_clk), .PS2_DATA(ps2_data),
+        .HDMI_TX_P(hdmi_p), .HDMI_TX_N(hdmi_n),
+        .HDMI_TX_CLK_P(hdmi_clk_p), .HDMI_TX_CLK_N(hdmi_clk_n),
+        .uart_tx(uart_tx), .LED(led),
+        .ddr3_sdram_addr(ddr3_addr), .ddr3_sdram_ba(ddr3_ba),
+        .ddr3_sdram_cas_n(ddr3_cas_n), .ddr3_sdram_ck_n(ddr3_ck_n),
+        .ddr3_sdram_ck_p(ddr3_ck_p), .ddr3_sdram_cke(ddr3_cke),
+        .ddr3_sdram_dm(ddr3_dm), .ddr3_sdram_dq(ddr3_dq),
+        .ddr3_sdram_dqs_n(ddr3_dqs_n), .ddr3_sdram_dqs_p(ddr3_dqs_p),
+        .ddr3_sdram_odt(ddr3_odt), .ddr3_sdram_ras_n(ddr3_ras_n),
+        .ddr3_sdram_reset_n(ddr3_reset_n), .ddr3_sdram_we_n(ddr3_we_n)
     );
 
     // CS# is tied to GND on the board
     ddr3_model u_ddr3 (
-        .rst_n (ddr3_reset_n), .ck (ddr3_ck_p), .ck_n (ddr3_ck_n), .cke (ddr3_cke),
-        .cs_n(1'b0), .ras_n(ddr3_ras_n), .cas_n(ddr3_cas_n), .we_n (ddr3_we_n),
-        .dm_tdqs (ddr3_dm), .ba (ddr3_ba), .addr (ddr3_addr), .dq (ddr3_dq),
-        .dqs (ddr3_dqs_p), .dqs_n (ddr3_dqs_n), .tdqs_n (), .odt (ddr3_odt)
+        .rst_n(ddr3_reset_n), .ck(ddr3_ck_p), .ck_n(ddr3_ck_n), .cke(ddr3_cke),
+        .cs_n(1'b0), .ras_n(ddr3_ras_n), .cas_n(ddr3_cas_n), .we_n(ddr3_we_n),
+        .dm_tdqs(ddr3_dm), .ba(ddr3_ba), .addr(ddr3_addr), .dq(ddr3_dq),
+        .dqs(ddr3_dqs_p), .dqs_n(ddr3_dqs_n), .tdqs_n(), .odt(ddr3_odt)
     );
 
     // Test program
@@ -136,17 +140,42 @@ module SoC_Block_Design_tb;
         prog[68] = 32'h00000513; // li   x10, 0
         prog[69] = 32'h000700e7; // jalr x1, 0(x14)        // run from DDR3 through the I-cache
         prog[70] = 32'h00a32a23; // sw   x10, 20(x6)       // result 5
-        prog[71] = 32'h00006a37; // li   x20, 0x0000600d
-        prog[72] = 32'h00da0a13;
-        prog[73] = 32'h07432e23; // sw   x20, 124(x6)      // done
-        prog[74] = 32'h0000006f; // j    .
+        prog[71] = 32'h10010d37; // lui  x26, 0x10010      // UART
+        prog[72] = 32'h10020db7; // lui  x27, 0x10020      // VRAM
+        prog[73] = 32'h10030e37; // lui  x28, 0x10030      // keyboard
+        prog[74] = 32'h02000eb7; // lui  x29, 0x02000      // CLINT
+        prog[75] = 32'h015ea423; // sw   x21, 8(x29)       // mtimecmp low
+        prog[76] = 32'h008ea683; // lw   x13, 8(x29)
+        prog[77] = 32'h00d32c23; // sw   x13, 24(x6)       // result 6
+        prog[78] = 32'h04b00f13; // li   x30, 0x4B         // 'K'
+        prog[79] = 32'h01ed2023; // sw   x30, 0(x26)       // send over UART
+        prog[80] = 32'h00000013; // nop                   // tx_busy rises two clocks after the store
+        prog[81] = 32'h00000013; // nop
+        prog[82] = 32'h00000013; // nop
+        prog[83] = 32'h004d2683; // lw   x13, 4(x26)       // busy
+        prog[84] = 32'h00d32e23; // sw   x13, 28(x6)       // result 7
+        prog[85] = 32'h04100f93; // li   x31, 0x41         // 'A'
+        prog[86] = 32'h01fda223; // sw   x31, 4(x27)       // VRAM[4]
+        prog[87] = 32'h000e2683; // lw   x13, 0(x28)       // scancode
+        prog[88] = 32'h02d32023; // sw   x13, 32(x6)       // result 8
+        prog[89] = 32'h004e2683; // lw   x13, 4(x28)       // new data
+        prog[90] = 32'h02d32223; // sw   x13, 36(x6)       // result 9
+        prog[91] = 32'h000e2223; // sw   x0, 4(x28)        // keyboard acknowledge
+        prog[92] = 32'h004d2683; // lw   x13, 4(x26)       // wait until UART is idle
+        prog[93] = 32'hfe069ee3; // bne  x13, x0, -4
+        prog[94] = 32'h000ea623; // sw   x0, 12(x29)       // mtimecmp = 0 : timer interrupt pending
+        prog[95] = 32'h000ea423; // sw   x0, 8(x29)
+        prog[96] = 32'h00006a37; // li   x20, 0x0000600d
+        prog[97] = 32'h00da0a13;
+        prog[98] = 32'h07432e23; // sw   x20, 124(x6)      // done
+        prog[99] = 32'h0000006f; // j    .
         #1000; // after $readmemh in InstructionMemory, the CPU is still in reset
         for (i = 0; i < 8192; i = i + 1)
             `CORE.cpu.instruction_memory.data[i] = (i < PROG_LEN) ? prog[i] : 32'h00000013;
     end
 
     // Result check
-    reg [31:0] expected [0:5];
+    reg [31:0] expected [0:9];
     initial begin
         expected[0] = 32'h1122AB44;
         expected[1] = 32'h1122AB44;
@@ -154,10 +183,14 @@ module SoC_Block_Design_tb;
         expected[3] = 32'hCAFE0002;
         expected[4] = 32'hCAFE0003;
         expected[5] = 32'h00000055;
+        expected[6] = 32'h11223344;
+        expected[7] = 32'h00000001;
+        expected[8] = 32'h0000001C;
+        expected[9] = 32'h00000001;
     end
 
     integer errors = 0;
-    reg [5:0] seen = 6'd0;
+    reg [9:0] seen = 10'd0;
     integer n_dc_ar = 0, n_dc_aw = 0, n_ic_ar = 0;
     integer dc_wait = 0, ic_wait = 0, dc_latency = -1, ic_latency = -1;
     reg dc_timing = 1'b0, ic_timing = 1'b0;
@@ -213,15 +246,15 @@ module SoC_Block_Design_tb;
         end
 
         // results are stored to 0x1000_00xx by the program
-        if (dut.cpu_mmio_write_enable === 1'b1 && dut.cpu_mmio_address[31:8] === 24'h100000) begin
-            idx = dut.cpu_mmio_address[7:2];
-            if (idx < 6 && !seen[idx]) begin
+        if (`CORE.MMIO_data_memory_write_enable === 1'b1 && `CORE.MMIO_data_memory_address[31:8] === 24'h100000) begin
+            idx = `CORE.MMIO_data_memory_address[7:2];
+            if (idx < 10 && !seen[idx]) begin
                 seen[idx] = 1'b1;
-                if (dut.cpu_mmio_write_data === expected[idx])
-                    $display("[%0d ns] OK   result %0d = %h", $time / 1000, idx, dut.cpu_mmio_write_data);
+                if (`CORE.MMIO_data_memory_write_data === expected[idx])
+                    $display("[%0d ns] OK   result %0d = %h", $time / 1000, idx, `CORE.MMIO_data_memory_write_data);
                 else begin
                     $display("[%0d ns] FAIL result %0d = %h (expected %h)", $time / 1000, idx,
-                             dut.cpu_mmio_write_data, expected[idx]);
+                             `CORE.MMIO_data_memory_write_data, expected[idx]);
                     errors = errors + 1;
                 end
             end
@@ -229,11 +262,52 @@ module SoC_Block_Design_tb;
         end
     end
 
+    // Keyboard : the PS/2 input is held for 200ms after reset, so the FIFO output is forced
+    integer n_kb_ack = 0;
+    initial begin
+        force dut.kb_scancode_sys = 8'h1C;
+        force dut.kb_new_data = 1'b1;
+    end
+    always @(posedge dut.sys_clk)
+        if (dut.kb_ack === 1'b1) n_kb_ack = n_kb_ack + 1;
+
+    // UART : 115200 baud, 868 clocks per bit
+    reg [7:0] uart_byte = 8'h00;
+    integer n_uart = 0;
+    integer bit_index;
+    always @(negedge uart_tx) begin
+        if (dut.memory_ready === 1'b1) begin
+            #4340000; // middle of the start bit
+            for (bit_index = 0; bit_index < 8; bit_index = bit_index + 1) begin
+                #8680000;
+                uart_byte[bit_index] = uart_tx;
+            end
+            n_uart = n_uart + 1;
+            $display("[%0d ns] UART byte = %h", $time / 1000, uart_byte);
+        end
+    end
+
+    task check;
+        input ok;
+        input [8*16-1:0] name;
+        begin
+            if (ok) $display("[%0d ns] OK   %0s", $time / 1000, name);
+            else begin
+                $display("[%0d ns] FAIL %0s", $time / 1000, name);
+                errors = errors + 1;
+            end
+        end
+    endtask
+
     task finish_test;
         begin
             $display("Data cache reads = %0d, write-backs = %0d, Instruction cache reads = %0d", n_dc_ar, n_dc_aw, n_ic_ar);
             $display("First read latency : S01 = %0d cycles, S00 = %0d cycles", dc_latency, ic_latency);
-            if (seen !== 6'h3f || n_dc_ar == 0 || n_dc_aw == 0 || n_ic_ar == 0) begin
+            check(n_uart == 1 && uart_byte === 8'h4B, "UART TX");
+            check(dut.vram_inst.mem[4] === 8'h41 && dut.vram_inst.mem[5] === 8'h20, "VRAM write");
+            check(n_kb_ack == 1, "KB acknowledge");
+            check(`CORE.timer_interrupt_pending === 1'b1 && led[1] === 1'b1, "timer interrupt");
+            if (seen !== 10'h3ff || n_dc_ar == 0 || n_dc_aw == 0 || n_ic_ar == 0) begin
                 $display("FAIL not every item was checked (seen = %b)", seen);
                 errors = errors + 1;
             end
@@ -243,7 +317,7 @@ module SoC_Block_Design_tb;
         end
     endtask
 
-    // calibration takes about 110us, the program about 20us
+    // calibration takes about 110us, the program about 20us, UART about 90us
     initial begin
         #400000000;
         $display("==== TEST FAILED : timeout at 400us (memory_ready = %b, seen = %b, pc = %h) ====",

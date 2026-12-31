@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-//Date        : Fri Jan  1 03:41:32 2027
+//Date        : Fri Jan  1 04:44:06 2027
 //Host        : Lop4 running 64-bit major release  (build 9200)
 //Command     : generate_target design_1_wrapper.bd
 //Design      : design_1_wrapper
@@ -11,12 +11,7 @@
 `timescale 1 ps / 1 ps
 
 module design_1_wrapper
-   (MMIO_data_memory_address_0,
-    MMIO_data_memory_write_data_0,
-    MMIO_data_memory_write_enable_0,
-    MMIO_read_data_0,
-    UART_busy_0,
-    clk_enable_0,
+   (clk_enable_0,
     clk_ref_200,
     cpu_clk,
     ddr3_sdram_addr,
@@ -34,15 +29,17 @@ module design_1_wrapper
     ddr3_sdram_reset_n,
     ddr3_sdram_we_n,
     init_calib_complete_0,
+    kb_ack_0,
+    kb_new_data_0,
+    kb_scancode_0,
     pll_locked,
     reset,
     reset_0,
-    timer_interrupt_pending_0);
-  output [31:0]MMIO_data_memory_address_0;
-  output [31:0]MMIO_data_memory_write_data_0;
-  output MMIO_data_memory_write_enable_0;
-  input [31:0]MMIO_read_data_0;
-  input UART_busy_0;
+    timer_interrupt_0,
+    tx_0,
+    vram_addr_0,
+    vram_data_0,
+    vram_we_0);
   input clk_enable_0;
   input clk_ref_200;
   input cpu_clk;
@@ -61,16 +58,18 @@ module design_1_wrapper
   output ddr3_sdram_reset_n;
   output ddr3_sdram_we_n;
   output init_calib_complete_0;
+  output kb_ack_0;
+  input kb_new_data_0;
+  input [7:0]kb_scancode_0;
   input pll_locked;
   input reset;
   input reset_0;
-  input timer_interrupt_pending_0;
+  output timer_interrupt_0;
+  output tx_0;
+  output [11:0]vram_addr_0;
+  output [7:0]vram_data_0;
+  output vram_we_0;
 
-  wire [31:0]MMIO_data_memory_address_0;
-  wire [31:0]MMIO_data_memory_write_data_0;
-  wire MMIO_data_memory_write_enable_0;
-  wire [31:0]MMIO_read_data_0;
-  wire UART_busy_0;
   wire clk_enable_0;
   wire clk_ref_200;
   wire cpu_clk;
@@ -89,18 +88,20 @@ module design_1_wrapper
   wire ddr3_sdram_reset_n;
   wire ddr3_sdram_we_n;
   wire init_calib_complete_0;
+  wire kb_ack_0;
+  wire kb_new_data_0;
+  wire [7:0]kb_scancode_0;
   wire pll_locked;
   wire reset;
   wire reset_0;
-  wire timer_interrupt_pending_0;
+  wire timer_interrupt_0;
+  wire tx_0;
+  wire [11:0]vram_addr_0;
+  wire [7:0]vram_data_0;
+  wire vram_we_0;
 
   design_1 design_1_i
-       (.MMIO_data_memory_address_0(MMIO_data_memory_address_0),
-        .MMIO_data_memory_write_data_0(MMIO_data_memory_write_data_0),
-        .MMIO_data_memory_write_enable_0(MMIO_data_memory_write_enable_0),
-        .MMIO_read_data_0(MMIO_read_data_0),
-        .UART_busy_0(UART_busy_0),
-        .clk_enable_0(clk_enable_0),
+       (.clk_enable_0(clk_enable_0),
         .clk_ref_200(clk_ref_200),
         .cpu_clk(cpu_clk),
         .ddr3_sdram_addr(ddr3_sdram_addr),
@@ -118,8 +119,15 @@ module design_1_wrapper
         .ddr3_sdram_reset_n(ddr3_sdram_reset_n),
         .ddr3_sdram_we_n(ddr3_sdram_we_n),
         .init_calib_complete_0(init_calib_complete_0),
+        .kb_ack_0(kb_ack_0),
+        .kb_new_data_0(kb_new_data_0),
+        .kb_scancode_0(kb_scancode_0),
         .pll_locked(pll_locked),
         .reset(reset),
         .reset_0(reset_0),
-        .timer_interrupt_pending_0(timer_interrupt_pending_0));
+        .timer_interrupt_0(timer_interrupt_0),
+        .tx_0(tx_0),
+        .vram_addr_0(vram_addr_0),
+        .vram_data_0(vram_data_0),
+        .vram_we_0(vram_we_0));
 endmodule
