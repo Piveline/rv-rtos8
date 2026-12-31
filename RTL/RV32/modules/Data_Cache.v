@@ -6,12 +6,8 @@
  * - AXI4 Bus Master Interface (64-bit data, INCR burst x 4 beat)
  * - FENCE.I : CLEAN (dirty write-back, valid kept)
  * - INVAL : write-back + invalidate all (MMIO cold flush)
- * - AXI error handling
- *   RRESP error on refill : line is not kept (valid=0), request ends with cpu_error
- *   BRESP error on victim write-back : refill is aborted, victim stays dirty, cpu_error
- *   BRESP error on FENCE.I / INVAL write-back : line stays dirty and valid, scan_error
- *   Refill ends on the 4th beat or on RLAST, whichever comes first;
- *   RLAST on the wrong beat is an error (the core never waits forever on a missing RLAST)
+ * - AXI responses : RRESP, BRESP and RLAST are not checked (same as the instruction cache)
+ *   refill ends on the 4th beat; the line is always kept as valid
  * - valid / dirty / LRU of a set are kept in one small distributed RAM (5 bits per set);
  *   it is cleared one set per cycle after reset (STATE_INIT, NUM_SETS cycles). A MEM access
  *   that arrives during INIT waits (cpu_busy), everything else in the core keeps running.
@@ -51,12 +47,12 @@ module DataCache #(
     // AXI4 Slave -> D-Cache
     input wire m_axi_awready, // AW
     input wire m_axi_wready, // W
-    input wire [1:0] m_axi_bresp, // B
+    input wire [1:0] m_axi_bresp, // B, not used
     input wire m_axi_bvalid,
     input wire m_axi_arready, // AR
     input wire [63:0] m_axi_rdata, // R
-    input wire [1:0] m_axi_rresp,
-    input wire m_axi_rlast,
+    input wire [1:0] m_axi_rresp, // not used
+    input wire m_axi_rlast, // not used : the refill ends on the beat count
     input wire m_axi_rvalid,
 
     // ==================== OUTPUTS ====================
@@ -64,12 +60,10 @@ module DataCache #(
     output wire [31:0] cpu_rdata, // aligned word for the MEM access (byte extract / sign-ext in core)
     output wire cpu_busy, // 1 : the MEM access is not finished, stall the pipeline
     output wire cpu_store_done, // 0 : first cycle of a store (2-phase store, same as the old data memory)
-    output wire cpu_error, // the MEM access ended with an AXI error, cpu_rdata is not valid
 
     // Control
     output reg fence_i_done, // 1-cycle pulse after last BRESP
     output reg inval_done, // 1-cycle pulse
-    output reg scan_error, // with fence_i_done / inval_done : a write-back got an error response
 
     // Performance counters
     output reg [31:0] perf_access,
@@ -124,7 +118,6 @@ module DataCache #(
     reg [31:0] latched_wdata;
     reg [3:0] latched_wstrb;
     reg latched_target_way;
-    reg [63:0] latched_axi_data;
 
     // Address Decoding (Use stable latched_addr during operation)
     wire [31:0] active_addr = (state == STATE_IDLE) ? cpu_req_addr : latched_addr;
@@ -177,21 +170,15 @@ module DataCache #(
     reg scan_inval;
 
     reg [1:0] burst_cnt;
-    reg refill_error; // error response or RLAST on the wrong beat seen during this refill
-    reg scan_error_seen; // a FENCE.I / INVAL write-back got an error response
     reg scan_done_pending; // scan finished, done pulse goes out after RELOOKUP
 
     // Result of the access currently in MEM (cleared when MEM takes a new instruction)
-    reg served; // finished by the FSM (bypass access or AXI error) : answer is in served_rdata
-    reg served_error;
+    reg served; // finished by the FSM (bypass access) : answer is in served_rdata
     reg [31:0] served_rdata;
     reg store_written; // store hit already written (second MEM cycle of the store)
 
-    // AXI response : SLVERR (10) and DECERR (11) are errors
     wire refill_beat = (state == STATE_ALLOC_R) && m_axi_rvalid && m_axi_rready;
-    wire refill_last_beat = m_axi_rlast || (burst_cnt == 2'd3);
-    wire refill_beat_error = m_axi_rresp[1] || (m_axi_rlast != (burst_cnt == 2'd3));
-    wire refill_failed = refill_error || refill_beat_error;
+    wire refill_last_beat = (burst_cnt == 2'd3);
 
     // Synchronous BRAM Read (1-cycle latency)
     // EX2 address on mem_advance, victim beats in WB_READ, MEM address in RELOOKUP.
@@ -255,7 +242,6 @@ module DataCache #(
         ((state == STATE_INIT) && cpu_req_valid) ||
         ((state == STATE_IDLE) && (fence_i_req || inval_req || mem_need_fsm));
     assign cpu_rdata = served ? served_rdata : mem_hit_word;
-    assign cpu_error = served && served_error;
     assign cpu_store_done = !(cpu_req_valid && cpu_req_we) || served || store_written;
 
     // MEM store word placed on the 64-bit lane (hit path uses the live MEM inputs)
@@ -266,9 +252,6 @@ module DataCache #(
     wire scan_valid = scan_way ? meta_valid_w1 : meta_valid_w0;
     wire scan_dirty = scan_way ? meta_dirty_w1 : meta_dirty_w0;
     wire scan_last = scan_way && (scan_set == NUM_SETS-1);
-
-    // Extracted target word from AXI refill
-    wire [63:0] current_extracted_data = (burst_cnt == a_offset[4:3]) ? m_axi_rdata : latched_axi_data;
 
     // Data RAM write port
     // kept in a reset-free block so that Vivado can map the arrays to BRAM
@@ -343,18 +326,18 @@ module DataCache #(
                     if (refill_beat && refill_last_beat) begin
                         meta_we = 1'b1;
                         if (latched_target_way == 1'b0) begin
-                            meta_wdata[META_VALID_W0] = !refill_failed;
+                            meta_wdata[META_VALID_W0] = 1'b1;
                             meta_wdata[META_DIRTY_W0] = 1'b0;
                         end else begin
-                            meta_wdata[META_VALID_W1] = !refill_failed;
+                            meta_wdata[META_VALID_W1] = 1'b1;
                             meta_wdata[META_DIRTY_W1] = 1'b0;
                         end
-                        if (!refill_failed) meta_wdata[META_LRU] = ~latched_target_way;
+                        meta_wdata[META_LRU] = ~latched_target_way;
                     end
                 end
                 STATE_WB_B: begin
-                    if (m_axi_bvalid && !m_axi_bresp[1]) begin
-                        // write-back accepted : the line is clean (and gone for INVAL)
+                    if (m_axi_bvalid) begin
+                        // write-back finished : the line is clean (and gone for INVAL)
                         meta_we = 1'b1;
                         if (wb_way) meta_wdata[META_DIRTY_W1] = 1'b0;
                         else meta_wdata[META_DIRTY_W0] = 1'b0;
@@ -386,15 +369,11 @@ module DataCache #(
         if (reset) begin
             state <= STATE_INIT;
             served <= 1'b0;
-            served_error <= 1'b0;
             served_rdata <= 32'h0;
             store_written <= 1'b0;
             scan_done_pending <= 1'b0;
             fence_i_done <= 1'b0;
             inval_done <= 1'b0;
-            scan_error <= 1'b0;
-            refill_error <= 1'b0;
-            scan_error_seen <= 1'b0;
             m_axi_arvalid <= 1'b0;
             m_axi_araddr <= 32'h0;
             m_axi_awvalid <= 1'b0;
@@ -415,7 +394,6 @@ module DataCache #(
             latched_wdata <= 32'h0;
             latched_wstrb <= 4'h0;
             latched_target_way <= 1'b0;
-            latched_axi_data <= 64'h0;
             perf_access <= 32'h0;
             perf_miss <= 32'h0;
             perf_wb <= 32'h0;
@@ -436,7 +414,6 @@ module DataCache #(
             // MEM takes a new instruction : forget the result of the previous one
             if (mem_advance) begin
                 served <= 1'b0;
-                served_error <= 1'b0;
                 store_written <= 1'b0;
                 if (cpu_req_valid && a_cacheable && !perf_clear) perf_access <= perf_access + 32'd1;
             end
@@ -453,7 +430,6 @@ module DataCache #(
                         scan_set <= {INDEX_BITS{1'b0}};
                         scan_way <= 1'b0;
                         scan_inval <= inval_req;
-                        scan_error_seen <= 1'b0;
                         state <= STATE_SCAN;
                     end
                     else if (cpu_req_valid && !served && a_cacheable && mem_hit) begin
@@ -503,7 +479,6 @@ module DataCache #(
                         scan_done_pending <= 1'b0;
                         if (scan_inval) inval_done <= 1'b1;
                         else fence_i_done <= 1'b1;
-                        scan_error <= scan_error_seen;
                         state <= STATE_SCAN_WAIT;
                     end else begin
                         state <= STATE_IDLE;
@@ -544,15 +519,10 @@ module DataCache #(
 
                 STATE_WB_B: begin
                     if (m_axi_bvalid) begin
-                        if (!m_axi_bresp[1]) begin
-                            // write-back accepted : the line is clean now
-                            if (!perf_clear) perf_wb <= perf_wb + 32'd1;
-                        end
+                        // write-back finished : the line is clean now
+                        if (!perf_clear) perf_wb <= perf_wb + 32'd1;
 
                         if (wb_from_scan) begin
-                            // on an error the line stays dirty and valid (data is not lost)
-                            if (m_axi_bresp[1])
-                                scan_error_seen <= 1'b1;
                             if (scan_last) begin
                                 scan_done_pending <= 1'b1;
                                 state <= STATE_RELOOKUP;
@@ -561,11 +531,6 @@ module DataCache #(
                                 scan_way <= ~scan_way;
                                 state <= STATE_SCAN;
                             end
-                        end else if (m_axi_bresp[1]) begin
-                            // victim could not be written back : keep it and give up this request
-                            served <= 1'b1;
-                            served_error <= 1'b1;
-                            state <= STATE_IDLE;
                         end else begin
                             m_axi_arvalid <= 1'b1;
                             m_axi_araddr <= {latched_addr[31:5], 5'b00000};
@@ -579,7 +544,6 @@ module DataCache #(
                     if (m_axi_arready && m_axi_arvalid) begin
                         m_axi_arvalid <= 1'b0;
                         burst_cnt <= 2'b0;
-                        refill_error <= 1'b0;
                         state <= STATE_ALLOC_R;
                     end
                 end
@@ -587,22 +551,12 @@ module DataCache #(
                 STATE_ALLOC_R: begin
                     if (refill_beat) begin
                         // each beat is written by the data RAM write port below
-                        if (burst_cnt == a_offset[4:3]) latched_axi_data <= m_axi_rdata;
                         burst_cnt <= burst_cnt + 2'd1;
-                        if (refill_beat_error) refill_error <= 1'b1;
 
                         if (refill_last_beat) begin
                             // tag is written by the tag RAM write port below
-                            if (refill_failed) begin
-                                // broken line : not kept (per-set state write port), the victim was already clean
-                                served <= 1'b1;
-                                served_error <= 1'b1;
-                                served_rdata <= a_offset[2] ? current_extracted_data[63:32] : current_extracted_data[31:0];
-                                state <= STATE_IDLE;
-                            end else begin
-                                // clean line in; a STORE writes it as a hit after RELOOKUP
-                                state <= STATE_RELOOKUP;
-                            end
+                            // clean line in; a STORE writes it as a hit after RELOOKUP
+                            state <= STATE_RELOOKUP;
                         end
                     end
                 end
@@ -619,7 +573,6 @@ module DataCache #(
                     if (m_axi_rvalid && m_axi_rready) begin
                         served <= 1'b1;
                         served_rdata <= a_offset[2] ? m_axi_rdata[63:32] : m_axi_rdata[31:0];
-                        served_error <= m_axi_rresp[1] || !m_axi_rlast;
                         state <= STATE_IDLE;
                     end
                 end
@@ -642,7 +595,6 @@ module DataCache #(
                 STATE_BYPASS_B: begin
                     if (m_axi_bvalid) begin
                         served <= 1'b1;
-                        served_error <= m_axi_bresp[1];
                         state <= STATE_IDLE;
                     end
                 end
@@ -672,7 +624,6 @@ module DataCache #(
                     // done was a 1-cycle pulse; wait until the requester drops req
                     fence_i_done <= 1'b0;
                     inval_done <= 1'b0;
-                    scan_error <= 1'b0;
                     wb_from_scan <= 1'b0;
                     if (!fence_i_req && !inval_req) state <= STATE_IDLE;
                 end

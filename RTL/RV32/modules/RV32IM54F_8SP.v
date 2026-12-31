@@ -903,8 +903,6 @@ module RV32IM54F8SP #(
     // pipeline registers (HazardUnit) and the PC (ControlUnit pc_stall) until the line is in.
     // =========================================================================
     wire data_cache_fence_i_done;
-    wire data_cache_cpu_error; // AXI error on this request (trap hookup : core group)
-    wire data_cache_scan_error;
     wire data_cache_inval_done;
     wire [31:0] data_cache_perf_access;
     wire [31:0] data_cache_perf_miss;
@@ -958,10 +956,8 @@ module RV32IM54F8SP #(
         .cpu_rdata(data_cache_cpu_rdata),
         .cpu_busy(data_cache_cpu_busy),
         .cpu_store_done(data_cache_cpu_store_done),
-        .cpu_error(data_cache_cpu_error),
         .fence_i_done(data_cache_fence_i_done),
         .inval_done(data_cache_inval_done),
-        .scan_error(data_cache_scan_error),
         .perf_access(data_cache_perf_access),
         .perf_miss(data_cache_perf_miss),
         .perf_wb(data_cache_perf_wb),
