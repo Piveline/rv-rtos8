@@ -31,7 +31,6 @@ module DataCache_tb;
     reg [31:0] lookup_address;
     wire cpu_busy;
     wire cpu_store_done;
-    wire cpu_error;
     reg fence_i_req;
     wire fence_i_done;
     reg inval_req;
@@ -86,7 +85,6 @@ module DataCache_tb;
         .cpu_rdata(cpu_rdata),
         .cpu_busy(cpu_busy),
         .cpu_store_done(cpu_store_done),
-        .cpu_error(cpu_error),
         .fence_i_req(fence_i_req),
         .fence_i_done(fence_i_done),
         .inval_req(inval_req),
@@ -357,10 +355,6 @@ module DataCache_tb;
                 $display("[FAIL-TIMEOUT] access never finished (addr %h)", addr);
                 fail_count = fail_count + 1;
                 $finish;
-            end
-            if (cpu_error) begin
-                $display("[FAIL-PROTOCOL] unexpected cpu_error (addr %h)", addr);
-                fail_count = fail_count + 1;
             end
             rdata = cpu_rdata;
             mem_advance = 1'b1;

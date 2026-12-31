@@ -903,8 +903,6 @@ module RV32IM54F8SP #(
     // pipeline registers (HazardUnit) and the PC (ControlUnit pc_stall) until the line is in.
     // =========================================================================
     wire data_cache_fence_i_done;
-    wire data_cache_cpu_error; // AXI error on this request (trap hookup : core group)
-    wire data_cache_scan_error;
     wire data_cache_inval_done;
     wire [31:0] data_cache_perf_access;
     wire [31:0] data_cache_perf_miss;
@@ -916,10 +914,15 @@ module RV32IM54F8SP #(
         (MEM_funct3[1:0] == 2'b01) ? MEM_alu_result[0] : 1'b0;
     wire data_cache_access = (MEM_memory_read || MEM_memory_write) && mem_ddr_region && !mem_misaligned;
 
-    // only for an instruction that is not being flushed
-    // no new miss while a trap sequence is running (the MEM instruction is flushed by it)
-    // (pth_done_flush, not MEM_WB_flush : MEM_WB_flush also carries the WB bubble of a cache stall)
-    wire data_cache_cpu_req_valid = data_cache_access && !pth_done_flush && trap_done;
+    // Only for an instruction that is going to retire. The MEM instruction also retires in the cycle a
+    // trap is accepted and while the instructions before MRET drain, so its access must be done there.
+    // In the other trap states the MEM instruction is flushed and runs again after MRET.
+    // (trap_mem_active comes from the registered trap state : no combinational loop through trapped)
+    wire trap_mem_active;
+    wire data_cache_cpu_req_valid = data_cache_access && trap_mem_active;
+
+    // the trap sequence waits for the MEM access of an older instruction (MRET drain)
+    wire trap_wait_mem = data_cache_cpu_busy || (!trap_idle && !data_cache_cpu_store_done);
 
     // MEM register takes a new instruction at this edge (the cache reads the EX2 address)
     wire data_cache_mem_advance = clk_enable && (!EX_MEM_stall || EX_MEM_flush);
@@ -953,10 +956,8 @@ module RV32IM54F8SP #(
         .cpu_rdata(data_cache_cpu_rdata),
         .cpu_busy(data_cache_cpu_busy),
         .cpu_store_done(data_cache_cpu_store_done),
-        .cpu_error(data_cache_cpu_error),
         .fence_i_done(data_cache_fence_i_done),
         .inval_done(data_cache_inval_done),
-        .scan_error(data_cache_scan_error),
         .perf_access(data_cache_perf_access),
         .perf_miss(data_cache_perf_miss),
         .perf_wb(data_cache_perf_wb),
@@ -979,11 +980,11 @@ module RV32IM54F8SP #(
         .m_axi_rready(data_cache_m_axi_rready)
     );
 
-    // The trap output register is held during an instruction cache miss (see the gate below), so a
+    // The trap output register is held during a cache miss (see the gate below), so a
     // trap still starts one pipeline step after it is detected, as without the cache
     ExceptionDetector exception_detector (
         .clk(clk),
-        .clk_enable(clk_enable && !instruction_cache_cpu_busy),
+        .clk_enable(clk_enable && !cache_stall),
         .reset(reset),
         .ID_opcode(opcode),
         .ID_funct3(funct3),
@@ -1017,13 +1018,13 @@ module RV32IM54F8SP #(
         .trap_status(exception_trap_status)
     );
 
-    // No new trap starts while an instruction cache miss is in progress: the trap would end with
+    // No new trap starts while a cache miss is in progress: the trap would end with
     // pth_done_flush while pc_stall (cache_stall) holds the PC, and the jump to mtvec / mepc would be
     // lost. A trap registered on the edge the miss started is held and starts right after the miss.
     // TrapController takes a new trap only in IDLE (later states use latched_trap_status).
-    // instruction_cache_cpu_busy does not depend on trap signals (no combinational loop).
-    assign trapped = exception_trapped && !instruction_cache_cpu_busy;
-    assign trap_status = instruction_cache_cpu_busy ? `TRAP_NONE : exception_trap_status;
+    // cache_stall does not depend on trapped / trap_status (no combinational loop).
+    assign trapped = exception_trapped && !cache_stall;
+    assign trap_status = cache_stall ? `TRAP_NONE : exception_trap_status;
 
     ForwardUnit forward_unit (
         .clk(clk),
@@ -1275,7 +1276,7 @@ module RV32IM54F8SP #(
 
     TrapController #(.XLEN(XLEN)) trap_controller (
         .clk(clk),
-        .clk_enable(clk_enable),
+        .clk_enable(clk_enable && !trap_wait_mem),
         .reset(reset),
         .EX_jump(EX_jump),
         .jump(EX2_jump),
@@ -1308,7 +1309,8 @@ module RV32IM54F8SP #(
         .pth_read(pth_read),
         .goto_mtvec(goto_mtvec),
         .mret_done(mret_done),
-        .trap_idle(trap_idle)
+        .trap_idle(trap_idle),
+        .trap_mem_active(trap_mem_active)
     );
 
     // =========================================================================

@@ -42,7 +42,8 @@ module TrapController #(
     output reg pth_read,
     output reg goto_mtvec,
     output reg mret_done,
-    output wire trap_idle               // no trap sequence in progress (registered state, no combinational path)
+    output wire trap_idle,              // no trap sequence in progress (registered state, no combinational path)
+    output wire trap_mem_active         // MEM still finishes its instruction in this state (registered state only)
 );
 
 localparam IDLE             = 4'b0000;
@@ -63,6 +64,10 @@ localparam IRQ_MEPC_WRITE   = 4'b1110;
 
 reg [3:0] trap_handle_state;
 assign trap_idle = (trap_handle_state == IDLE);
+// IDLE : the instruction in MEM retires, also in the cycle a trap is accepted
+// RETURN_MRET ~ D2 : the instructions older than MRET drain through MEM
+assign trap_mem_active = (trap_handle_state == IDLE) || (trap_handle_state == RETURN_MRET) ||
+    (trap_handle_state == RETURN_MRET_D1) || (trap_handle_state == RETURN_MRET_D2);
 reg [3:0] next_trap_handle_state;
 
 reg debug_mode_reg;
