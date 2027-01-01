@@ -42,14 +42,29 @@ module Multiplier_WORD (
     // Combinatorial sign correction for Stage 3
     wire [63:0] prod_corrected = result_sign_s2 ? (~prod_unsigned_s2 + 1'b1) : prod_unsigned_s2;
 
+    // Datapath pipeline registers kept reset-free so Vivado can pack them into DSP48E1 (eliminates DPIR-1)
+    always @(posedge clk) begin
+        if (clk_enable) begin
+            case (stage)
+                2'd0: begin
+                    if (mul_start) begin
+                        abs_A_s1 <= abs_A;
+                        abs_B_s1 <= abs_B;
+                    end
+                end
+                2'd1: begin
+                    prod_unsigned_s2 <= mult_result;
+                end
+                default: ;
+            endcase
+        end
+    end
+
     always @(posedge clk or posedge reset) begin
         if (reset) begin
             stage <= 2'd0;
             mul_busy <= 1'b0;
-            abs_A_s1 <= 32'd0;
-            abs_B_s1 <= 32'd0;
             result_sign_s1 <= 1'b0;
-            prod_unsigned_s2 <= 64'd0;
             result_sign_s2 <= 1'b0;
             prod_high <= 32'd0;
             prod_low <= 32'd0;
@@ -59,8 +74,6 @@ module Multiplier_WORD (
                 2'd0: begin // IDLE
                     if (mul_start) begin
                         // Stage 1: Capture inputs and compute absolute values
-                        abs_A_s1 <= abs_A;
-                        abs_B_s1 <= abs_B;
                         result_sign_s1 <= result_sign;
                         mul_busy <= 1'b1;
                         stage <= 2'd1;
@@ -72,7 +85,6 @@ module Multiplier_WORD (
                 
                 2'd1: begin // Stage 1 -> Stage 2
                     // Stage 2: Perform DSP multiplication
-                    prod_unsigned_s2 <= mult_result;
                     result_sign_s2 <= result_sign_s1;
                     stage <= 2'd2;
                 end

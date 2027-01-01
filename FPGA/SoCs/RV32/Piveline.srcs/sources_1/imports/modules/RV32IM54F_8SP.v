@@ -500,8 +500,8 @@ module RV32IM54F8SP #(
     // IO signals for MMIO Interface
     assign MMIO_data_memory_write_data = data_memory_write_data;
     // MMIO write side effects are combinational (kb_ack, clint_we, vram_we): an MMIO store
-    // held in MEM by an instruction cache miss fires once, after the miss
-    assign MMIO_data_memory_write_enable = MEM_memory_write && !instruction_cache_cpu_busy;
+    // held in MEM by a cache stall (I-Cache miss or FENCE.I) fires once, after the stall
+    assign MMIO_data_memory_write_enable = MEM_memory_write && !cache_stall;
     assign MMIO_data_memory_address = MEM_alu_result;
 
     // DDR region (0x8000_0000 ~ 0x9FFF_FFFF) is served by the data cache
@@ -604,6 +604,9 @@ module RV32IM54F8SP #(
         else instruction = im_instruction;
     end
 
+    wire EX2_redirect;
+    wire [XLEN-1:0] EX2_redirect_target;
+
     reg [XLEN-1:0] jump_target_latch;
     reg jumpped_latch;
     wire jumpped = jump_target_latch == pc;   // declared before first use (Vivado)
@@ -613,7 +616,7 @@ module RV32IM54F8SP #(
             jumpped_latch <= 1'b0;
         end
         else if (clk_enable) begin
-            jump_target_latch <= EX2_jump ? EX2_alu_result : {XLEN{1'b0}};
+            jump_target_latch <= EX2_redirect ? EX2_redirect_target : {XLEN{1'b0}};
             if (standby_mode && jumpped) begin
                 jumpped_latch <= 1'b1;
             end
@@ -678,6 +681,10 @@ module RV32IM54F8SP #(
     wire [31:0] instruction_cache_cpu_rdata;
     wire instruction_cache_fence_i_done;
     wire instruction_cache_fence_i_req;
+    wire data_cache_fence_i_done;
+    wire data_cache_fence_i_req;
+    wire data_cache_write_pending;
+    wire dc_write_pending;
     wire [31:0] instruction_cache_perf_access;
     wire [31:0] instruction_cache_perf_miss;
     wire [31:0] instruction_cache_perf_stall;
@@ -697,19 +704,23 @@ module RV32IM54F8SP #(
 
     assign im_instruction = fetch_ddr_region ? instruction_cache_cpu_rdata : rom_instruction;
 
-    // FENCE.I = "jump to pc+4 from EX2 after the instruction cache is invalidated".
+    // FENCE.I = "clean dirty D-Cache lines to DDR, invalidate I-Cache, then jump to pc+4 from EX2".
     // In EX2 every younger instruction is in EX..IF, the same set an EX2 jump flushes, so the
     // existing jump flush / younger-trap masking / PC priority is reused unchanged.
-    // IDLE -(fi_trigger)-> WAIT -(fence_i_done)-> DONE -(redirect taken / left EX2)-> IDLE
+    // IDLE -(fi_trigger)-> DC_WAIT -(dc_done)-> IC_WAIT -(ic_done)-> DONE -(redirect taken / left EX2)-> IDLE
+    // Running D-Cache clean strictly before I-Cache invalidation guarantees every older store is
+    // committed to DDR before I-Cache is invalidated and refetched.
     // The legacy ID-stage TRAP_FENCEI path (1-cycle stall) is left untouched.
-    localparam [1:0] FI_IDLE = 2'd0, FI_WAIT = 2'd1, FI_DONE = 2'd2;
+    localparam [1:0] FI_IDLE = 2'd0, FI_DC_WAIT = 2'd1, FI_IC_WAIT = 2'd2, FI_DONE = 2'd3;
     reg [1:0] fi_state;
     wire EX2_is_fence_i = (EX2_opcode == `OPCODE_FENCE) && (EX2_funct3 == 3'b001);
     // fi_trigger must depend on registered state only (no write_done / pc_stall / cache_stall):
-    // instruction_cache_fence_i_req feeds instruction_cache_cpu_busy -> cache_stall -> pc_stall.
-    // !dm_write_pending: an older store in MEM has completed its write before invalidation.
-    wire fi_trigger = (fi_state == FI_IDLE) && EX2_is_fence_i && !dm_write_pending && !reset;
-    assign instruction_cache_fence_i_req = fi_trigger || (fi_state == FI_WAIT);
+    // fence_i_req feeds cache cpu_busy -> cache_stall -> pc_stall.
+    // !dm_write_pending && !dc_write_pending: an older store in MEM has completed its write before clean.
+    // trap_idle: do not start a FENCE.I that is about to be flushed by an active trap sequence.
+    wire fi_trigger = (fi_state == FI_IDLE) && EX2_is_fence_i && !dm_write_pending && !dc_write_pending && trap_idle && !reset;
+    assign data_cache_fence_i_req = fi_trigger || (fi_state == FI_DC_WAIT);
+    assign instruction_cache_fence_i_req = (fi_state == FI_IC_WAIT);
     wire fence_i_redirect = (fi_state == FI_DONE) && EX2_is_fence_i;
 
     always @(posedge clk or posedge reset) begin
@@ -717,18 +728,19 @@ module RV32IM54F8SP #(
             fi_state <= FI_IDLE;
         else if (clk_enable) begin // runs while the pipeline is stalled
             case (fi_state)
-                FI_IDLE: if (fi_trigger) fi_state <= FI_WAIT;
-                FI_WAIT: if (instruction_cache_fence_i_done) fi_state <= FI_DONE;
-                FI_DONE: if (!EX2_is_fence_i || !pc_stall) fi_state <= FI_IDLE;
-                default: fi_state <= FI_IDLE;
+                FI_IDLE:    if (fi_trigger) fi_state <= FI_DC_WAIT;
+                FI_DC_WAIT: if (data_cache_fence_i_done) fi_state <= FI_IC_WAIT;
+                FI_IC_WAIT: if (instruction_cache_fence_i_done) fi_state <= FI_DONE;
+                FI_DONE:    if (!EX2_is_fence_i || !pc_stall) fi_state <= FI_IDLE;
+                default:    fi_state <= FI_IDLE;
             endcase
         end
     end
 
-    // Redirect seen by PC_Controller / Hazard_Unit / Exception_Detector only.
-    // trap_controller.jump, jump_target_latch and ex_ex2_register keep the real EX2_jump.
-    wire EX2_redirect = EX2_jump || fence_i_redirect;
-    wire [XLEN-1:0] EX2_redirect_target = fence_i_redirect ? EX2_pc_plus_4 : EX2_alu_result;
+    // Redirect seen by PC_Controller / Hazard_Unit / Exception_Detector / jump_target_latch.
+    // trap_controller.jump and ex_ex2_register keep the real EX2_jump.
+    assign EX2_redirect = EX2_jump || fence_i_redirect;
+    assign EX2_redirect_target = fence_i_redirect ? EX2_pc_plus_4 : EX2_alu_result;
 
     // =========================================================================
     // Module Instantiations
@@ -854,7 +866,8 @@ module RV32IM54F8SP #(
     );
 
     wire [XLEN-1:0] data_memory_address;
-    assign data_memory_address = (MEM_memory_write && !write_done) ? MEM_alu_result :
+    // Use data_memory_write_done directly (decouples DataMemory address/WEA from DataCache/I-Cache)
+    assign data_memory_address = (MEM_memory_write && !data_memory_write_done) ? MEM_alu_result :
                                 EX2_memory_read ? EX2_alu_result :
                                 MEM_alu_result;
 
@@ -880,7 +893,6 @@ module RV32IM54F8SP #(
     // the usual 2-phase write_done. A miss raises cpu_busy, which stalls the
     // pipeline registers (HazardUnit) and the PC (ControlUnit pc_stall) until the line is in.
     // =========================================================================
-    wire data_cache_fence_i_done;
     wire data_cache_cpu_error; // AXI error on this request (trap hookup : core group)
     wire data_cache_scan_error;
     wire data_cache_inval_done;
@@ -893,6 +905,8 @@ module RV32IM54F8SP #(
     wire mem_misaligned = (MEM_funct3[1:0] == 2'b10) ? (MEM_alu_result[1:0] != 2'b00) :
         (MEM_funct3[1:0] == 2'b01) ? MEM_alu_result[0] : 1'b0;
     wire data_cache_access = (MEM_memory_read || MEM_memory_write) && mem_ddr_region && !mem_misaligned;
+    // Store-only check (decouples FENCE.I trigger / trap_hold from MEM_memory_read & mem_misaligned)
+    assign dc_write_pending = MEM_memory_write && mem_ddr_region && data_cache_write_pending;
 
     // only for an instruction that is not being flushed
     // no new miss while a trap sequence is running (the MEM instruction is flushed by it)
@@ -916,7 +930,7 @@ module RV32IM54F8SP #(
         .cpu_req_addr(MEM_alu_result),
         .cpu_req_wdata(data_memory_write_data),
         .cpu_req_wstrb(write_mask),
-        .fence_i_req(1'b0),
+        .fence_i_req(data_cache_fence_i_req),
         .inval_req(1'b0),
         .perf_clear(1'b0),
         .m_axi_awready(data_cache_m_axi_awready),
@@ -931,6 +945,7 @@ module RV32IM54F8SP #(
         .cpu_rdata(data_cache_cpu_rdata),
         .cpu_busy(data_cache_cpu_busy),
         .cpu_store_done(data_cache_cpu_store_done),
+        .write_pending(data_cache_write_pending),
         .cpu_error(data_cache_cpu_error),
         .fence_i_done(data_cache_fence_i_done),
         .inval_done(data_cache_inval_done),
@@ -957,11 +972,14 @@ module RV32IM54F8SP #(
         .m_axi_rready(data_cache_m_axi_rready)
     );
 
-    // The trap output register is held during an instruction cache miss (see the gate below), so a
-    // trap still starts one pipeline step after it is detected, as without the cache
+    // The trap output register is held during an instruction cache miss or FENCE.I (D-Cache clean +
+    // I-Cache invalidation), so a trap still starts one pipeline step after it is detected.
+    // Both signals depend only on registered state / trap_idle (no combinational loop with trap_done).
+    wire trap_hold = instruction_cache_cpu_busy || data_cache_fence_i_req;
+
     ExceptionDetector exception_detector (
         .clk(clk),
-        .clk_enable(clk_enable && !instruction_cache_cpu_busy),
+        .clk_enable(clk_enable && !trap_hold),
         .reset(reset),
         .ID_opcode(opcode),
         .ID_funct3(funct3),
@@ -995,13 +1013,13 @@ module RV32IM54F8SP #(
         .trap_status(exception_trap_status)
     );
 
-    // No new trap starts while an instruction cache miss is in progress: the trap would end with
-    // pth_done_flush while pc_stall (cache_stall) holds the PC, and the jump to mtvec / mepc would be
-    // lost. A trap registered on the edge the miss started is held and starts right after the miss.
+    // No new trap starts while an instruction cache miss or FENCE.I is in progress: the trap would
+    // end with pth_done_flush while pc_stall (cache_stall) holds the PC, and the jump to mtvec / mepc
+    // would be lost. A trap registered on the edge the stall started is held and starts right after.
     // TrapController takes a new trap only in IDLE (later states use latched_trap_status).
-    // instruction_cache_cpu_busy does not depend on trap signals (no combinational loop).
-    assign trapped = exception_trapped && !instruction_cache_cpu_busy;
-    assign trap_status = instruction_cache_cpu_busy ? `TRAP_NONE : exception_trap_status;
+    // trap_hold does not depend on trap_status / trap_done (no combinational loop).
+    assign trapped = exception_trapped && !trap_hold;
+    assign trap_status = trap_hold ? `TRAP_NONE : exception_trap_status;
 
     ForwardUnit forward_unit (
         .clk(clk),

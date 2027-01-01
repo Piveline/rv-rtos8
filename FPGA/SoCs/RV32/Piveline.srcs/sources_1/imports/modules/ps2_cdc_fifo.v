@@ -75,7 +75,7 @@ module ps2_cdc_fifo (
     // ========================================================================
     // Synchronize wr_ptr_gray → rd_clk domain (for empty flag)
     // ========================================================================
-    reg [ADDR_W:0] wr_gray_rd_sync1, wr_gray_rd_sync2;
+    (* ASYNC_REG = "TRUE" *) reg [ADDR_W:0] wr_gray_rd_sync1, wr_gray_rd_sync2;
 
     always @(posedge rd_clk or posedge rd_rst) begin
         if (rd_rst) begin
@@ -90,7 +90,7 @@ module ps2_cdc_fifo (
     // ========================================================================
     // Synchronize rd_ptr_gray → wr_clk domain (for full flag)
     // ========================================================================
-    reg [ADDR_W:0] rd_gray_wr_sync1, rd_gray_wr_sync2;
+    (* ASYNC_REG = "TRUE" *) reg [ADDR_W:0] rd_gray_wr_sync1, rd_gray_wr_sync2;
 
     always @(posedge wr_clk or posedge wr_rst) begin
         if (wr_rst) begin

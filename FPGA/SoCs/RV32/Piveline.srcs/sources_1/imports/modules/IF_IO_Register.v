@@ -97,10 +97,14 @@ always @(posedge clk) begin
         end
         else if (est_squash) begin
             est_pending <= 1'b1;
-            est_target  <= branch_target;
         end
         else if (est_pending && !IF_IO_stall && (IF_pc == est_target)) begin
             est_pending <= 1'b0;
+        end
+
+        // Decouple est_target capture from IF_IO_stall/flush (branch_estimation is 0 while est_pending=1)
+        if (branch_estimation) begin
+            est_target <= branch_target;
         end
 
         if (branch_estimation) begin

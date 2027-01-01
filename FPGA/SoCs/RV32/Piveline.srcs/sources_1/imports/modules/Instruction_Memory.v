@@ -32,17 +32,13 @@ module InstructionMemory #(
 
 	always @(posedge clk) begin
 		if (clk_enable && !read_stall) begin
-			if (rom_access) begin
-				rom_read_data <= data[rom_address[15:2]];
-			end
-			else begin
-				rom_read_data <= {XLEN{1'b0}};
-			end
+			// DataMemory already masks rom_read_data with rom_access_r (avoids BRAM RSTRAMB critical path)
+			rom_read_data <= data[rom_address[15:2]];
 		end
 	end
 	
 	initial begin
-		$readmemh("./firmware_RV32_Rheal_sim.mem", data);
+		$readmemh("./firmware_RV32_Rheal_ddr.mem", data);
 	end
 
 endmodule

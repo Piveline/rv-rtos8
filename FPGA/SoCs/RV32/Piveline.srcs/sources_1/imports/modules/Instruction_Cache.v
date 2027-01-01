@@ -86,11 +86,15 @@ module InstructionCache #(
 	wire [4:2] a_offset = active_addr[4:2]; // [4:3] beat, [2] word
 	wire a_cacheable = (CACHE_EN != 0) && ((active_addr & CACHEABLE_MASK) == CACHEABLE_BASE);
 
-	reg [TAG_BITS-1:0] tag_ram_w0 [0:NUM_SETS-1];
-	reg [TAG_BITS-1:0] tag_ram_w1 [0:NUM_SETS-1];
+	wire [TAG_BITS-1:0] req_tag = cpu_req_addr[31:5+INDEX_BITS];
+	wire [INDEX_BITS-1:0] req_idx = cpu_req_addr[5+INDEX_BITS-1:5];
+	wire req_cacheable = (CACHE_EN != 0) && ((cpu_req_addr & CACHEABLE_MASK) == CACHEABLE_BASE);
+
+	(* ram_style = "distributed" *) reg [TAG_BITS-1:0] tag_ram_w0 [0:NUM_SETS-1];
+	(* ram_style = "distributed" *) reg [TAG_BITS-1:0] tag_ram_w1 [0:NUM_SETS-1];
 	reg [NUM_SETS-1:0] valid_w0;
 	reg [NUM_SETS-1:0] valid_w1;
-	reg [NUM_SETS-1:0] lru_bit; // way to evict next
+	(* ram_style = "distributed" *) reg lru_ram [0:NUM_SETS-1]; // way to evict next
 
 	(* ram_style = "block" *) reg [63:0] data_ram_w0 [0:(NUM_SETS*4)-1];
 	(* ram_style = "block" *) reg [63:0] data_ram_w1 [0:(NUM_SETS*4)-1];
@@ -102,11 +106,14 @@ module InstructionCache #(
 	reg served; // finished by the state machine (bypass) : answer is in served_rdata
 	reg [31:0] served_rdata;
 
-	// Synchronous BRAM Read (1-cycle latency)
+	// Synchronous BRAM & Tag/Valid Read (1-cycle latency)
 	// IF pc on fetch_advance, the fetch address again in RELOOKUP.
-	// Otherwise the registers keep the word of the fetch at the output.
+	// Otherwise the registers keep the word/tag/valid of the fetch at the output.
 	reg [63:0] read_data_w0, read_data_w1;
+	reg [TAG_BITS-1:0] read_tag_w0, read_tag_w1;
+	reg read_valid_w0, read_valid_w1;
 	wire [INDEX_BITS-1:0] lookup_idx = lookup_address[5+INDEX_BITS-1:5];
+	wire [INDEX_BITS-1:0] tag_read_idx = (state == STATE_RELOOKUP) ? a_idx : lookup_idx;
 	wire [INDEX_BITS+1:0] ram_read_idx = (state == STATE_RELOOKUP) ? {a_idx, a_offset[4:3]}
 		: {lookup_idx, lookup_address[4:3]};
 	wire ram_read_enable = fetch_advance || (state == STATE_RELOOKUP);
@@ -115,6 +122,25 @@ module InstructionCache #(
 		if (clk_enable && ram_read_enable) begin
 			read_data_w0 <= data_ram_w0[ram_read_idx];
 			read_data_w1 <= data_ram_w1[ram_read_idx];
+			read_tag_w0  <= tag_ram_w0[tag_read_idx];
+			read_tag_w1  <= tag_ram_w1[tag_read_idx];
+		end
+	end
+
+	always @(posedge clk or posedge reset) begin
+		if (reset) begin
+			read_valid_w0 <= 1'b0;
+			read_valid_w1 <= 1'b0;
+		end
+		else if (clk_enable) begin
+			if (state == STATE_FENCE) begin
+				read_valid_w0 <= 1'b0;
+				read_valid_w1 <= 1'b0;
+			end
+			else if (ram_read_enable) begin
+				read_valid_w0 <= valid_w0[tag_read_idx];
+				read_valid_w1 <= valid_w1[tag_read_idx];
+			end
 		end
 	end
 
@@ -129,23 +155,27 @@ module InstructionCache #(
 	wire refill_beat = (state == STATE_ALLOC_R) && m_axi_rvalid && m_axi_rready;
 	wire refill_last_beat = (burst_cnt == 2'd3);
 
-	// Lookup on the word read at the fetch edge
-	wire hit_w0 = valid_w0[a_idx] && (tag_ram_w0[a_idx] == a_tag);
-	wire hit_w1 = valid_w1[a_idx] && (tag_ram_w1[a_idx] == a_tag);
-	wire fetch_hit = a_cacheable && (hit_w0 || hit_w1);
+	// Lookup on the word/tag/valid registered at the fetch edge
+	wire hit_w0 = read_valid_w0 && (read_tag_w0 == req_tag);
+	wire hit_w1 = read_valid_w1 && (read_tag_w1 == req_tag);
+	wire fetch_hit = req_cacheable && (hit_w0 || hit_w1);
 	wire [63:0] fetch_hit_data = hit_w0 ? read_data_w0 : read_data_w1;
 	wire [31:0] fetch_hit_word = cpu_req_addr[2] ? fetch_hit_data[63:32] : fetch_hit_data[31:0];
 	wire fetch_need_fsm = cpu_req_valid && !served && !fetch_hit;
-	wire target_way_comb = valid_w0[a_idx] ? (valid_w1[a_idx] ? lru_bit[a_idx] : 1'b1) : 1'b0;
+	wire target_way_comb = read_valid_w0 ? (read_valid_w1 ? lru_ram[req_idx] : 1'b1) : 1'b0;
 
 	// FENCE_WAIT stays busy until req drops: the requester sees fence_i_done while the
 	// core is still frozen (FENCE.I is still in EX2 when the core moves again)
 	assign cpu_busy = !fetch_check_state || fence_i_req || fetch_need_fsm;
 	assign cpu_rdata = served ? served_rdata : fetch_hit ? fetch_hit_word : 32'h0000_0013;
 
-	// Data / tag RAM writes live in reset-less blocks so they can be inferred as BRAM
+	// Data / tag / LRU RAM writes live in reset-less blocks so they can be inferred as RAM
 	wire data_we = !reset && refill_beat;
 	wire tag_we = data_we && refill_last_beat;
+	wire lru_we_hit = !reset && clk_enable && (state == STATE_IDLE) && !fence_i_req && cpu_req_valid && !served && fetch_hit;
+	wire lru_we = tag_we || lru_we_hit;
+	wire [INDEX_BITS-1:0] lru_widx = tag_we ? a_idx : req_idx;
+	wire lru_wdata = tag_we ? ~latched_target_way : hit_w0;
 
 	always @(posedge clk) begin
 		if (data_we && latched_target_way == 1'b0) data_ram_w0[{a_idx, burst_cnt}] <= m_axi_rdata;
@@ -155,6 +185,10 @@ module InstructionCache #(
 	always @(posedge clk) begin
 		if (tag_we && latched_target_way == 1'b0) tag_ram_w0[a_idx] <= a_tag;
 		if (tag_we && latched_target_way == 1'b1) tag_ram_w1[a_idx] <= a_tag;
+	end
+
+	always @(posedge clk) begin
+		if (lru_we) lru_ram[lru_widx] <= lru_wdata;
 	end
 
 	always @(posedge clk or posedge reset) begin
@@ -174,7 +208,6 @@ module InstructionCache #(
 			perf_stall <= 32'h0;
 			valid_w0 <= {NUM_SETS{1'b0}};
 			valid_w1 <= {NUM_SETS{1'b0}};
-			lru_bit <= {NUM_SETS{1'b0}};
 		end
 		// The AR handshake is also taken on an edge with clk_enable = 0: a slave that does not
 		// see clk_enable has already accepted the address there (state is ALLOC_AR / BYPASS_AR).
@@ -206,7 +239,7 @@ module InstructionCache #(
 						state <= STATE_FENCE;
 					end
 					else if (cpu_req_valid && !served && fetch_hit) begin
-						lru_bit[a_idx] <= hit_w0;
+						// LRU updated by lru_ram write port above
 					end
 					else if (fetch_need_fsm) begin
 						latched_addr <= cpu_req_addr;
@@ -247,7 +280,7 @@ module InstructionCache #(
 						if (refill_last_beat) begin
 							if (latched_target_way == 1'b0) valid_w0[a_idx] <= 1'b1;
 							else valid_w1[a_idx] <= 1'b1;
-							lru_bit[a_idx] <= ~latched_target_way;
+							// LRU updated by lru_ram write port above
 							state <= STATE_RELOOKUP;
 						end
 					end

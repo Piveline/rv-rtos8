@@ -64,6 +64,7 @@ module DataCache #(
     output wire [31:0] cpu_rdata, // aligned word for the MEM access (byte extract / sign-ext in core)
     output wire cpu_busy, // 1 : the MEM access is not finished, stall the pipeline
     output wire cpu_store_done, // 0 : first cycle of a store (2-phase store, same as the old data memory)
+    output wire write_pending, // 1 : MEM store has not been written into the cache yet (registered state only)
     output wire cpu_error, // the MEM access ended with an AXI error, cpu_rdata is not valid
 
     // Control
@@ -147,8 +148,8 @@ module DataCache #(
     endfunction
 
     // Tag / State Arrays
-    reg [TAG_BITS-1:0] tag_ram_w0 [0:NUM_SETS-1];
-    reg [TAG_BITS-1:0] tag_ram_w1 [0:NUM_SETS-1];
+    (* ram_style = "distributed" *) reg [TAG_BITS-1:0] tag_ram_w0 [0:NUM_SETS-1];
+    (* ram_style = "distributed" *) reg [TAG_BITS-1:0] tag_ram_w1 [0:NUM_SETS-1];
     // Per-set state : {lru (way to evict next), dirty_w1, dirty_w0, valid_w1, valid_w0}
     localparam META_VALID_W0 = 0;
     localparam META_VALID_W1 = 1;
@@ -193,12 +194,18 @@ module DataCache #(
     wire refill_beat_error = m_axi_rresp[1] || (m_axi_rlast != (burst_cnt == 2'd3));
     wire refill_failed = refill_error || refill_beat_error;
 
-    // Synchronous BRAM Read (1-cycle latency)
+    // Synchronous BRAM & Tag/Meta Read (1-cycle latency)
     // EX2 address on mem_advance, victim beats in WB_READ, MEM address in RELOOKUP.
-    // Otherwise the registers keep the word of the instruction in MEM.
+    // Otherwise the registers keep the word/tag/meta of the instruction in MEM.
     reg [63:0] read_data_w0, read_data_w1;
+    reg [TAG_BITS-1:0] read_tag_w0, read_tag_w1;
+    reg [4:0] read_meta;
     wire [INDEX_BITS-1:0] lookup_idx = lookup_address[5+INDEX_BITS-1:5];
     wire [INDEX_BITS-1:0] mem_idx = cpu_req_addr[5+INDEX_BITS-1:5];
+    wire [TAG_BITS-1:0] req_tag = cpu_req_addr[31:5+INDEX_BITS];
+    wire req_cacheable = (CACHE_EN != 0) && (cpu_req_addr[31:29] == 3'b100);
+    wire [INDEX_BITS-1:0] tag_read_idx = (state == STATE_RELOOKUP) ? mem_idx : lookup_idx;
+    wire tag_read_enable = (state == STATE_RELOOKUP) || mem_advance;
     wire [INDEX_BITS+1:0] ram_read_idx = (state == STATE_WB_READ) ? {wb_idx, wb_rd_cnt[1:0]}
         : (state == STATE_RELOOKUP) ? {mem_idx, cpu_req_addr[4:3]}
         : {lookup_idx, lookup_address[4:3]};
@@ -207,6 +214,12 @@ module DataCache #(
         if (clk_enable && ram_read_enable) begin
             read_data_w0 <= data_ram_w0[ram_read_idx];
             read_data_w1 <= data_ram_w1[ram_read_idx];
+        end
+    end
+    always @(posedge clk) begin
+        if (clk_enable && tag_read_enable) begin
+            read_tag_w0 <= tag_ram_w0[tag_read_idx];
+            read_tag_w1 <= tag_ram_w1[tag_read_idx];
         end
     end
 
@@ -224,47 +237,49 @@ module DataCache #(
     assign m_axi_wlast = (state == STATE_BYPASS_W) ? 1'b1 : (wb_cnt == 2'd3);
     assign m_axi_bready = (state == STATE_WB_B) || (state == STATE_BYPASS_B);
 
-    // Per-set state read (one read address : the scan set during FENCE.I / INVAL, else the access set)
+    // Per-set state read for FSM non-IDLE states (scan / refill / wb)
     wire meta_from_scan = (state == STATE_SCAN) || (wb_from_scan &&
         ((state == STATE_WB_READ) || (state == STATE_WB_AW) || (state == STATE_WB_W) || (state == STATE_WB_B)));
     wire [INDEX_BITS-1:0] meta_idx = meta_from_scan ? scan_set : a_idx;
-    wire [4:0] meta = meta_ram[meta_idx];
-    wire meta_valid_w0 = meta[META_VALID_W0];
-    wire meta_valid_w1 = meta[META_VALID_W1];
-    wire meta_dirty_w0 = meta[META_DIRTY_W0];
-    wire meta_dirty_w1 = meta[META_DIRTY_W1];
-    wire meta_lru = meta[META_LRU];
+    wire [4:0] meta_fsm = meta_ram[meta_idx];
+    wire [4:0] meta = (state == STATE_IDLE) ? read_meta : meta_fsm;
+    wire meta_valid_w0 = read_meta[META_VALID_W0];
+    wire meta_valid_w1 = read_meta[META_VALID_W1];
+    wire meta_dirty_w0 = read_meta[META_DIRTY_W0];
+    wire meta_dirty_w1 = read_meta[META_DIRTY_W1];
+    wire meta_lru = read_meta[META_LRU];
 
-    // Lookup helpers
-    wire hit_w0 = meta_valid_w0 && (tag_ram_w0[a_idx] == a_tag);
-    wire hit_w1 = meta_valid_w1 && (tag_ram_w1[a_idx] == a_tag);
+    // Lookup helpers (registered tag/meta from EX2 -> MEM edge or RELOOKUP)
+    wire hit_w0 = meta_valid_w0 && (read_tag_w0 == req_tag);
+    wire hit_w1 = meta_valid_w1 && (read_tag_w1 == req_tag);
     wire target_way_comb = meta_valid_w0 ? (meta_valid_w1 ? meta_lru : 1'b1) : 1'b0;
     wire victim_dirty_comb = target_way_comb ? (meta_valid_w1 && meta_dirty_w1)
         : (meta_valid_w0 && meta_dirty_w0);
-    wire [TAG_BITS-1:0] victim_tag_comb = target_way_comb ? tag_ram_w1[a_idx] : tag_ram_w0[a_idx];
+    wire [TAG_BITS-1:0] victim_tag_comb = target_way_comb ? read_tag_w1 : read_tag_w0;
 
-    // MEM stage : hit check on the word read at the EX2 -> MEM edge
-    wire mem_hit = hit_w0 || hit_w1; // a_* follow cpu_req_addr in IDLE
+    // MEM stage : hit check on the word/tag/meta read at the EX2 -> MEM edge
+    wire mem_hit = hit_w0 || hit_w1;
     wire [63:0] mem_hit_data = hit_w0 ? read_data_w0 : read_data_w1;
     wire [31:0] mem_hit_word = cpu_req_addr[2] ? mem_hit_data[63:32] : mem_hit_data[31:0];
-    wire mem_need_fsm = cpu_req_valid && !served && (!a_cacheable || !mem_hit);
-    wire store_hit_write = (state == STATE_IDLE) && cpu_req_valid && cpu_req_we && a_cacheable &&
-        mem_hit && !served && !store_written;
+    wire mem_need_fsm = cpu_req_valid && !served && (!req_cacheable || !mem_hit);
+    wire store_hit_write = (state == STATE_IDLE) && !fence_i_req && !inval_req &&
+        cpu_req_valid && cpu_req_we && req_cacheable && mem_hit && !served && !store_written;
 
     assign cpu_busy = ((state != STATE_IDLE) && (state != STATE_SCAN_WAIT) && (state != STATE_INIT)) ||
-        ((state == STATE_INIT) && cpu_req_valid) ||
-        ((state == STATE_IDLE) && (fence_i_req || inval_req || mem_need_fsm));
+        ((state == STATE_INIT) && (cpu_req_valid || fence_i_req || inval_req)) ||
+        (((state == STATE_IDLE) || (state == STATE_SCAN_WAIT)) && (fence_i_req || inval_req || mem_need_fsm));
     assign cpu_rdata = served ? served_rdata : mem_hit_word;
     assign cpu_error = served && served_error;
     assign cpu_store_done = !(cpu_req_valid && cpu_req_we) || served || store_written;
+    assign write_pending = cpu_req_we && !served && !store_written;
 
     // MEM store word placed on the 64-bit lane (hit path uses the live MEM inputs)
     wire [63:0] mem_store_data64 = {cpu_req_wdata, cpu_req_wdata};
     wire [7:0] mem_store_strb8 = cpu_req_addr[2] ? {cpu_req_wstrb, 4'b0000} : {4'b0000, cpu_req_wstrb};
 
-    // Scan helpers
-    wire scan_valid = scan_way ? meta_valid_w1 : meta_valid_w0;
-    wire scan_dirty = scan_way ? meta_dirty_w1 : meta_dirty_w0;
+    // Scan helpers (use live meta_ram read for scan_set)
+    wire scan_valid = scan_way ? meta_fsm[META_VALID_W1] : meta_fsm[META_VALID_W0];
+    wire scan_dirty = scan_way ? meta_fsm[META_DIRTY_W1] : meta_fsm[META_DIRTY_W0];
     wire scan_last = scan_way && (scan_set == NUM_SETS-1);
 
     // Extracted target word from AXI refill
@@ -280,22 +295,19 @@ module DataCache #(
     always @(*) begin
         data_we_w0 = 1'b0;
         data_we_w1 = 1'b0;
-        data_waddr = {a_idx, a_offset[4:3]};
-        data_wdata = 64'h0;
+        // Mux waddr/wdata by state only (data_we_w0/w1 already gates BRAM writes; avoids store_hit_write fanout to 64-bit DIADI)
+        data_waddr = (state == STATE_IDLE) ? {mem_idx, cpu_req_addr[4:3]} : {a_idx, burst_cnt};
+        data_wdata = (state == STATE_IDLE) ? merge_bytes(mem_hit_data, mem_store_data64, mem_store_strb8) : m_axi_rdata;
         if (!reset && clk_enable) begin
             if (store_hit_write) begin
                 // STORE hit : merge bytes into the word read at the EX2 -> MEM edge
                 data_we_w0 = hit_w0;
                 data_we_w1 = !hit_w0;
-                data_waddr = {mem_idx, cpu_req_addr[4:3]};
-                data_wdata = merge_bytes(mem_hit_data, mem_store_data64, mem_store_strb8);
             end
             else if (state == STATE_ALLOC_R && m_axi_rvalid && m_axi_rready) begin
                 // refill beat (a STORE miss is written as a hit after RELOOKUP)
                 data_we_w0 = (latched_target_way == 1'b0);
                 data_we_w1 = (latched_target_way == 1'b1);
-                data_waddr = {a_idx, burst_cnt};
-                data_wdata = m_axi_rdata;
             end
         end
     end
@@ -380,6 +392,22 @@ module DataCache #(
         if (meta_we) meta_ram[meta_widx] <= meta_wdata;
     end
 
+    wire [4:0] meta_read_next = (meta_we && (meta_widx == tag_read_idx)) ? meta_wdata : meta_ram[tag_read_idx];
+
+    always @(posedge clk or posedge reset) begin
+        if (reset) begin
+            read_meta <= 5'b00000;
+        end else if (clk_enable) begin
+            if (state == STATE_INIT) begin
+                read_meta <= 5'b00000;
+            end else if (tag_read_enable) begin
+                read_meta <= meta_read_next;
+            end else if (meta_we && (state == STATE_IDLE)) begin
+                read_meta <= meta_wdata;
+            end
+        end
+    end
+
     integer i;
 
     always @(posedge clk or posedge reset) begin
@@ -429,7 +457,9 @@ module DataCache #(
                 perf_wb <= 32'h0;
                 perf_stall <= 32'h0;
             end else if (cpu_busy && !wb_from_scan && !scan_done_pending &&
-                (state != STATE_SCAN) && !(state == STATE_IDLE && (fence_i_req || inval_req))) begin
+                (state != STATE_SCAN) &&
+                !(((state == STATE_IDLE) || (state == STATE_SCAN_WAIT)) && (fence_i_req || inval_req)) &&
+                !((state == STATE_INIT) && !cpu_req_valid)) begin
                 perf_stall <= perf_stall + 32'd1;
             end
 

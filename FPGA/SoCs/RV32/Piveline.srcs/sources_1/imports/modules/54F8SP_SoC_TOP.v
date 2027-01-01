@@ -88,7 +88,15 @@ module RV32IM54F8SPSoCTOP #(
         .init_calib_complete (init_calib_complete),
         .memory_ready        (memory_ready)
     );
-    wire cpu_reset = sys_reset | ~memory_ready;
+    // Registered CPU reset so no combinational LUT drives async CLR pins (eliminates LUTAR-1)
+    reg cpu_reset_reg;
+    always @(posedge sys_clk or posedge sys_reset) begin
+        if (sys_reset)
+            cpu_reset_reg <= 1'b1;
+        else
+            cpu_reset_reg <= ~memory_ready;
+    end
+    wire cpu_reset = cpu_reset_reg;
 
     reg [2:0] rst_pix_sync;
     wire pix_reset = rst_pix_sync[2];

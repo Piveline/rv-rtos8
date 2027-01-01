@@ -13,9 +13,10 @@ module MemoryReadySync (
     output wire memory_ready
 );
 
-    (* ASYNC_REG = "TRUE" *) reg [1:0] calib_sync;
+    (* ASYNC_REG = "TRUE" *) reg [1:0] calib_sync = 2'b00;
 
-    always @(posedge clk or negedge pll_locked) begin
+    // Synchronous reset on pll_locked avoids LUT-driven async CLR (LUTAR-1)
+    always @(posedge clk) begin
         if (!pll_locked) begin
             calib_sync <= 2'b00;
         end

@@ -62,8 +62,20 @@ set_property -dict {PACKAGE_PIN Y13 IOSTANDARD LVCMOS25} [get_ports {LED[7]}]
 ## --------------------------------------------------------------------------
 ## CDC False Path (pixel ↔ sys 클럭 도메인 간 동기화된 경로)
 ## --------------------------------------------------------------------------
-set_false_path -from [get_clocks -of_objects [get_pins pll_inst/clk_out1]] -to [get_clocks -of_objects [get_ports CLK100MHZ]]
-set_false_path -from [get_clocks -of_objects [get_ports CLK100MHZ]] -to [get_clocks -of_objects [get_pins pll_inst/clk_out1]]
+## set_false_path -from [get_clocks -of_objects [get_pins pll_inst/clk_out1]] -to [get_clocks -of_objects [get_ports CLK100MHZ]]
+## set_false_path -from [get_clocks -of_objects [get_ports CLK100MHZ]] -to [get_clocks -of_objects [get_pins pll_inst/clk_out1]]
+# [get_ports CLK100MHZ]는 pll_inst 입력 클럭이지 sys_clk(pll_inst/clk_out3)이 아닙니다.
+# 결과적으로 ① TIMING-47 경고 2건이 발생하고, ② 정작 pixel_clk(clk_out1) → sys_clk(clk_out3) 구간의 cdc_fifo/mem_reg → cpu/EXR_* 경로 228개가 그대로 타이밍 검사되어 WNS = +0.765 ns로 빡빡하게 placer/router 리소스를 소모하고 있습니다.
+
+set clk_pix [get_clocks -of_objects [get_pins pll_inst/clk_out1]]
+set clk_sys [get_clocks -of_objects [get_pins pll_inst/clk_out3]]
+
+# ps2_cdc_fifo Gray-code pointer synchronizers
+set_max_delay -datapath_only -from $clk_pix -to [get_pins cdc_fifo/wr_gray_rd_sync1_reg[*]/D] 10.0
+set_max_delay -datapath_only -from $clk_sys -to [get_pins cdc_fifo/rd_gray_wr_sync1_reg[*]/D] 10.0
+
+# ps2_cdc_fifo payload (rd_empty 해제 후에만 read되므로 CDC 경로 제한)
+set_max_delay -datapath_only -from [get_cells -hier -filter {NAME =~ cdc_fifo/mem_reg*}] -to $clk_sys 10.0
 
 ## --------------------------------------------------------------------------
 ## Configuration
@@ -74,3 +86,5 @@ set_property BITSTREAM.GENERAL.COMPRESS TRUE [current_design]
 set_property BITSTREAM.CONFIG.CONFIGRATE 33 [current_design]
 set_property CONFIG_MODE SPIx4 [current_design]
 set_false_path -to [get_pins mem_ready_sync/calib_sync_reg[0]/D]
+set_false_path -from [get_ports {CPU_RESETN PS2_CLK PS2_DATA}]
+set_false_path -to   [get_ports {LED[*] uart_tx PS2_CLK PS2_DATA}]
